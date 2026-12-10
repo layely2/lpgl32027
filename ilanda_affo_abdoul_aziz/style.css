@@ -92,6 +92,21 @@ a { color: inherit; text-decoration: none; }
 .chip--media { bottom: 12%; right: 0; }
 .chip--media .dot { background: var(--media); }
 
+/* ============ Vidéo motion design ============ */
+.showreel { padding: 1rem 0 5rem; }
+.showreel__head { text-align: center; margin-bottom: 2rem; }
+.showreel__head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--ink); font-weight: 800; letter-spacing: -.01em; }
+.eyebrow--media { color: var(--media); background: var(--media-soft); margin-bottom: .9rem; }
+.showreel__frame {
+  position: relative; border-radius: 22px; padding: 6px;
+  background: linear-gradient(120deg, var(--dev), #7a5cff 50%, var(--media));
+  box-shadow: 0 30px 70px rgba(59, 91, 253, .22);
+  max-width: 960px; margin-inline: auto;
+}
+.showreel__frame video {
+  display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 17px; background: var(--ink);
+}
+
 /* ============ Sections ============ */
 .section { padding: 5rem 0; }
 .section--alt { background: var(--white); border-block: 1px solid var(--line); }
