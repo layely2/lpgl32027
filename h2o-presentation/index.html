@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H2O // Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="crt" id="crt" aria-hidden="true"></div>
+
+<main class="window">
+  <!-- Barre de fenêtre OS + contrôles d'effets -->
+  <header class="titlebar">
+    <div class="dots"><i class="d r"></i><i class="d y"></i><i class="d g"></i></div>
+    <span class="wtitle mono">player_01.exe</span>
+    <div class="fx">
+      <button class="chip" id="crtBtn" aria-pressed="true">CRT: ON</button>
+      <label class="chip" for="glow">NEON <input type="range" id="glow" min="0" max="2" step="0.1" value="1" aria-label="Intensité des néons"></label>
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- Bannière HUD -->
+    <section class="banner" id="banner">
+      <img src="banner.jpg" alt="Objets rétro-tech violets et roses" id="bannerImg">
+      <div class="scan"></div>
+      <h1 class="hud-title" id="pseudo"></h1>
+      <div class="status mono">SYS_STATUS: <b>ONLINE</b> <i class="blink"></i></div>
+    </section>
+
+    <div class="grid">
+      <!-- Avatar, jauges, citations -->
+      <aside class="card avatar">
+        <div class="frame"><img src="avatar.jpg" alt="Avatar : personnage à capuche devant un ordinateur portable"></div>
+        <div class="badge mono" id="badge"></div>
+        <ul class="gauges" id="gauges"></ul>
+        <div class="quote">
+          <div class="qh mono"><span>MOTTO // QUOTE</span><button class="mini" id="nextQuote" aria-label="Citation suivante">&gt;&gt;</button></div>
+          <p id="quoteText" aria-live="polite"></p>
+        </div>
+      </aside>
+
+      <!-- Bio console -->
+      <section class="card profile">
+        <h2 class="ch">PROFILE // SUMMARY <span class="hearts">✦ ✦ ✦</span></h2>
+        <div class="term">
+          <div class="ps" id="prompt"></div>
+          <p id="bio"></p><span class="cur" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <!-- Stat points -->
+      <section class="card stats">
+        <h2 class="ch">STAT POINTS</h2>
+        <ul id="skills"></ul>
+      </section>
+
+      <!-- Moniteur système (ambiance) -->
+      <section class="card mon">
+        <h2 class="ch">SYSTEM // MONITOR</h2>
+        <ul class="log mono" id="log" aria-hidden="true"></ul>
+        <div class="meters" id="meters"></div>
+      </section>
+
+      <!-- Contact -->
+      <section class="card contact">
+        <h2 class="ch">CONTACT // TRANSMISSION</h2>
+        <p id="contactText"></p>
+        <div class="links" id="links"></div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <button class="neon pink" id="ping">Ping Me</button>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot mono">
+    <span id="footText"></span>
+    <span>UPTIME <b id="uptime">00:00</b></span>
+  </footer>
+</main>
+
+<div class="toast mono" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
