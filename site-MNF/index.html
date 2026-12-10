@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!-- Dit au navigateur que c'est une page HTML5 -->
+<html lang="fr">
+<head>
+<!-- Accents français affichés correctement -->
+<meta charset="UTF-8">
+<!-- Page adaptée aux téléphones -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Texte affiché dans l'onglet du navigateur -->
+<title>Mame Ndiere Fall – L3 Génie Logiciel</title>
+
+<style>
+  /* ===== COULEURS : définies une fois, réutilisées avec var(--nom) ===== */
+  :root {
+    --bg: #0d1020;     /* fond de la page */
+    --card: #171b33;   /* fond des cartes */
+    --line: #2a3050;   /* bordures */
+    --text: #e8eaf6;   /* texte principal */
+    --muted: #9aa1c4;  /* texte secondaire */
+    --a: #7c5cff;      /* violet */
+    --b: #22d3ee;      /* cyan */
+    --c: #ff6fb5;      /* rose */
+  }
+
+  /* Enlève les marges par défaut */
+  * { box-sizing: border-box; margin: 0; }
+
+  /* ===== PAGE : police, fond avec halos de lumière, texte ===== */
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(900px 500px at 15% -10%, #2a1f6b55, transparent),
+                radial-gradient(800px 500px at 90% 0%, #0e7490440, transparent), var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Contenu centré, 900px maximum */
+  main { max-width: 900px; margin: 0 auto; padding: 56px 20px 40px; }
+
+  /* ===== EN-TÊTE ===== */
+  header { text-align: center; }
+
+  /* Cercle avec les initiales */
+  .avatar {
+    width: 92px; height: 92px; border-radius: 50%;
+    display: grid; place-items: center; margin: 0 auto 18px;
+    font-size: 2rem; font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, var(--a), var(--b));
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--line);
+  }
+
+  /* Titre : le dégradé remplit les lettres */
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    letter-spacing: -.02em; line-height: 1.1;
+    background: linear-gradient(90deg, var(--a), var(--b), var(--c));
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+
+  /* Phrase sous le titre */
+  .sub { color: var(--muted); max-width: 560px; margin: 14px auto 0; }
+
+  /* ===== PETITES CARTES DE STATS ===== */
+  .stats { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 30px 0 8px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+          padding: 12px 22px; text-align: center; min-width: 110px; }
+  .stat b { display: block; font-size: 1.5rem; }
+  .stat span { color: var(--muted); font-size: .85rem; }
+
+  /* Titres de sections */
+  h2 { font-size: 1.2rem; margin: 44px 0 14px; }
+
+  /* ===== GRILLE DE CARTES : se range toute seule selon l'écran ===== */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+          padding: 18px; transition: border-color .2s, transform .2s; }
+  /* Souris sur une carte : bordure violette et petite montée */
+  .card:hover { border-color: var(--a); transform: translateY(-3px); }
+
+  /* Petit rond coloré en haut de chaque carte */
+  .ico { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+         font-weight: 700; font-size: .85rem; color: #fff; margin-bottom: 10px; }
+  .card h3 { font-size: 1.02rem; margin-bottom: 4px; }
+  .card p { color: var(--muted); font-size: .92rem; }
+
+  /* ===== ÉTIQUETTES (outils et débouchés) ===== */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span { border: 1px solid var(--line); background: var(--card);
+               border-radius: 999px; padding: 5px 14px; font-size: .9rem; }
+
+  /* Bas de page */
+  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 56px; }
+
+  /* Respecte les personnes qui désactivent les animations */
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+
+<body>
+<main>
+
+  <!-- ===== EN-TÊTE : initiales, nom, description, stats ===== -->
+  <header>
+    <div class="avatar" aria-hidden="true">MF</div>   <!-- cercle avec les initiales -->
+    <h1>Mame Ndiere Fall</h1>                          <!-- ton nom -->
+    <p class="sub">Étudiante en Licence 3 Génie Logiciel. J'apprends à concevoir, coder et déployer des applications, de l'idée jusqu'au serveur.</p>
+
+    <!-- Les 3 petites cartes -->
+    <div class="stats">
+      <div class="stat"><b>L3</b><span>Niveau</span></div>
+      <div class="stat"><b>GL</b><span>Génie Logiciel</span></div>
+      <div class="stat"><b>2027</b><span>Promotion</span></div>
+    </div>
+  </header>
+
+  <!-- ===== SECTION 1 : définition de la filière ===== -->
+  <h2>Le Génie Logiciel, c'est quoi ?</h2>
+  <p style="color:var(--muted)">C'est la discipline qui apprend à construire des logiciels fiables : comprendre un besoin, concevoir une solution, la programmer, la tester, puis la livrer et la maintenir. On y apprend à travailler en équipe avec des méthodes et des outils professionnels.</p>
+
+  <!-- ===== SECTION 2 : les matières (une carte chacune) ===== -->
+  <h2>Ce que j'apprends dans la filière</h2>
+  <div class="grid">
+    <!-- Pour ajouter une carte : copie un bloc <article> entier et change le texte -->
+    <article class="card">
+      <div class="ico" style="background:var(--a)">&lt;/&gt;</div>
+      <h3>Programmation</h3>
+      <p>Algorithmique, programmation orientée objet et plusieurs langages pour résoudre des problèmes concrets.</p>
+    </article>
+    <article class="card">
+      <div class="ico" style="background:var(--b)">DB</div>
+      <h3>Bases de données</h3>
+      <p>Modélisation, requêtes SQL et gestion des données d'une application.</p>
+    </article>
+    <article class="card">
+      <div class="ico" style="background:var(--c)">UML</div>
+      <h3>Conception</h3>
+      <p>Analyse des besoins et modélisation avec UML avant d'écrire la première ligne de code.</p>
+    </article>
+    <article class="card">
+      <div class="ico" style="background:var(--a)">WEB</div>
+      <h3>Développement web</h3>
+      <p>HTML, CSS, JavaScript et création de sites et d'applications accessibles partout.</p>
+    </article>
+    <article class="card">
+      <div class="ico" style="background:var(--b)">GIT</div>
+      <h3>Travail en équipe</h3>
+      <p>Git et GitHub pour collaborer, versionner le code et fusionner le travail de chacun.</p>
+    </article>
+    <article class="card">
+      <div class="ico" style="background:var(--c)">DK</div>
+      <h3>Déploiement</h3>
+      <p>Docker pour empaqueter une application et la faire tourner partout de la même façon.</p>
+    </article>
+  </div>
+
+  <!-- ===== SECTION 3 : les outils ===== -->
+  <h2>Outils que je découvre</h2>
+  <div class="tags">
+    <span>Git</span><span>GitHub</span><span>Docker</span><span>Nginx</span>
+    <span>HTML / CSS</span><span>JavaScript</span><span>SQL</span><span>UML</span>
+  </div>
+
+  <!-- ===== SECTION 4 : les métiers possibles ===== -->
+  <h2>Débouchés</h2>
+  <div class="tags">
+    <span>Développeuse web</span><span>Développeuse d'applications</span>
+    <span>Analyste programmeuse</span><span>Ingénieure DevOps</span><span>Chef de projet IT</span>
+  </div>
+
+  <!-- ===== BAS DE PAGE ===== -->
+  <footer>Page réalisée avec Git, Docker et Nginx – L3GL 2027</footer>
+
+</main>
+</body>
+</html>
