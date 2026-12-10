@@ -3,285 +3,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>L3GL 2027</title>
+<title>Fatoumata Diop</title>
 
 <style>
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Segoe UI,sans-serif;
+    font-family:'Segoe UI',sans-serif;
 }
 
 body{
     background:linear-gradient(135deg,#0f172a,#1e293b);
     color:white;
     min-height:100vh;
-    padding:40px;
 }
 
 .container{
-    max-width:1200px;
+    width:90%;
+    max-width:1100px;
     margin:auto;
+    padding:40px;
 }
 
-.badge{
-    display:inline-block;
-    background:rgba(255,255,255,0.1);
-    color:#cbd5e1;
-    padding:8px 15px;
-    border-radius:20px;
-    margin-bottom:20px;
+.hero{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.avatar{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background:#3b82f6;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:50px;
+    font-weight:bold;
+    box-shadow:0 0 20px rgba(59,130,246,.5);
 }
 
 h1{
-    text-align:center;
-    font-size:70px;
-    background:linear-gradient(to right,#ff8c69,#ff4d6d);
+    margin-top:25px;
+    font-size:3rem;
+    background:linear-gradient(to right,#60a5fa,#818cf8);
     -webkit-background-clip:text;
     -webkit-text-fill-color:transparent;
-    margin-bottom:10px;
 }
 
-.subtitle{
-    text-align:center;
+.slogan{
+    margin-top:15px;
     color:#cbd5e1;
     font-size:18px;
-    margin-bottom:40px;
 }
 
-.stats{
+.cards{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
     gap:20px;
-    margin-bottom:50px;
-}
-
-.card-stat{
-    background:#1e293b;
-    padding:25px;
-    border-radius:15px;
-    text-align:center;
-}
-
-.card-stat h2{
-    font-size:35px;
-    color:#fff;
-}
-
-.card-stat p{
-    color:#94a3b8;
-}
-
-.header-classe{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
-    flex-wrap:wrap;
-    gap:15px;
-}
-
-.search{
-    padding:12px;
-    border:none;
-    background:#1e293b;
-    color:white;
-    border-radius:10px;
-    width:300px;
-}
-
-.etudiants{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
-    gap:20px;
+    margin-top:40px;
 }
 
 .card{
     background:#1e293b;
-    border-radius:20px;
     padding:25px;
-    text-align:center;
+    border-radius:20px;
     transition:0.3s;
 }
 
 .card:hover{
-    transform:translateY(-5px);
+    transform:translateY(-8px);
 }
 
-.avatar{
-    width:80px;
-    height:80px;
-    border-radius:50%;
-    margin:auto;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:28px;
-    font-weight:bold;
-    color:white;
+.card h2{
+    color:#60a5fa;
     margin-bottom:15px;
 }
 
-.role{
-    color:#f59e0b;
-    margin:8px 0;
-    font-size:14px;
+ul{
+    list-style:none;
 }
 
-.quote{
-    color:#cbd5e1;
-    font-style:italic;
-    font-size:13px;
+ul li{
+    margin-bottom:10px;
 }
 
-.a1{background:#3b82f6;}
-.a2{background:#ec4899;}
-.a3{background:#10b981;}
-.a4{background:#f59e0b;}
-.a5{background:#8b5cf6;}
-.a6{background:#06b6d4;}
-.a7{background:#ef4444;}
-.a8{background:#14b8a6;}
+.footer{
+    text-align:center;
+    margin-top:50px;
+    color:#94a3b8;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:#3b82f6;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+}
+
+.btn:hover{
+    background:#2563eb;
+}
+
 </style>
-</head>
 
+</head>
 <body>
 
 <div class="container">
 
-<div class="badge">
-🎓 ISI - Génie Logiciel - Promo 2026/2027
+<section class="hero">
+
+<div class="avatar">
+FD
 </div>
 
-<h1>L3GL 2027</h1>
+<h1>Fatoumata Diop</h1>
 
-<p class="subtitle">
-La super classe de Licence 3 Génie Logiciel : code, projets, soutenances et café ☕
+<p class="slogan">
+Étudiante en Génie Logiciel • Passionnée par le développement logiciel et les nouvelles technologies
 </p>
 
-<div class="stats">
+<a href="#" class="btn">Bienvenue sur mon profil</a>
 
-<div class="card-stat">
-<h2>12</h2>
-<p>Étudiants</p>
-</div>
+</section>
 
-<div class="card-stat">
-<h2>1</h2>
-<p>Objectif : Licence</p>
-</div>
-
-<div class="card-stat">
-<h2>∞</h2>
-<p>Lignes de code</p>
-</div>
-
-<div class="card-stat">
-<h2>100%</h2>
-<p>Motivation</p>
-</div>
-
-</div>
-
-<div class="header-classe">
-<h2>👨‍💻 La Classe</h2>
-
-<input
-type="text"
-class="search"
-placeholder="Rechercher un étudiant..."
-onkeyup="rechercher()"
-id="search">
-</div>
-
-<div class="etudiants" id="liste">
+<section class="cards">
 
 <div class="card">
-<div class="avatar a1">FD</div>
-<h3>Fatoumata Diop</h3>
-<p class="role">Développeuse Java</p>
-<p class="quote">« Une erreur est juste un bug temporaire. »</p>
+<h2>🎓 Formation</h2>
+<p>
+Licence Génie Logiciel (L3GL)
+</p>
 </div>
 
 <div class="card">
-<div class="avatar a2">MN</div>
-<h3>Moussa Ndiaye</h3>
-<p class="role">Délégué de classe</p>
-<p class="quote">« On push sur Git avant de dormir. »</p>
+<h2>💻 Compétences</h2>
+<ul>
+<li>Java</li>
+<li>PHP</li>
+<li>PostgreSQL</li>
+<li>Flutter</li>
+<li>Git & GitHub</li>
+<li>Docker</li>
+</ul>
 </div>
 
 <div class="card">
-<div class="avatar a3">FS</div>
-<h3>Fatou Sow</h3>
-<p class="role">Reine du Back-End</p>
-<p class="quote">« PostgreSQL est mon meilleur ami. »</p>
+<h2>🚀 Objectifs</h2>
+<p>
+Devenir développeuse logiciel et approfondir mes compétences en développement web, mobile et DevOps.
+</p>
 </div>
 
 <div class="card">
-<div class="avatar a4">IF</div>
-<h3>Ibrahima Fall</h3>
-<p class="role">Expert Docker</p>
-<p class="quote">« Ça marche sur ma machine. »</p>
+<h2>📚 Projets</h2>
+<p>
+Application de gestion de bibliothèque en Java avec JDBC et PostgreSQL.
+</p>
 </div>
 
-<div class="card">
-<div class="avatar a5">AB</div>
-<h3>Aminata Ba</h3>
-<p class="role">Data & SQL</p>
-<p class="quote">« SELECT * FROM réussite »</p>
-</div>
+</section>
 
-<div class="card">
-<div class="avatar a6">CM</div>
-<h3>Cheikh Mbaye</h3>
-<p class="role">Développeur Mobile</p>
-<p class="quote">« Flutter partout. »</p>
-</div>
-
-<div class="card">
-<div class="avatar a7">MD</div>
-<h3>Mariama Diallo</h3>
-<p class="role">UI/UX Designer</p>
-<p class="quote">« Le design compte aussi. »</p>
-</div>
-
-<div class="card">
-<div class="avatar a8">OG</div>
-<h3>Ousmane Gueye</h3>
-<p class="role">Chasseur de bugs</p>
-<p class="quote">« Aucun bug ne m'échappe. »</p>
+<div class="footer">
+<p>© 2027 - Fatoumata Diop | Projet Docker avec Nginx</p>
 </div>
 
 </div>
-
-</div>
-
-<script>
-function rechercher() {
-let filtre = document
-.getElementById("search")
-.value
-.toUpperCase();
-
-let cartes = document.getElementsByClassName("card");
-
-for(let i=0;i<cartes.length;i++){
-
-let nom = cartes[i]
-.getElementsByTagName("h3")[0]
-.innerText
-.toUpperCase();
-
-if(nom.indexOf(filtre)>-1){
-cartes[i].style.display="";
-}
-else{
-cartes[i].style.display="none";
-}
-}
-}
-</script>
 
 </body>
 </html>
