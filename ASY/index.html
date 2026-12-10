@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aïcha Sylla, développeuse front-end</title>
+  <meta name="description" content="Portfolio d'Aïcha Sylla, étudiante en génie logiciel à Dakar. Interfaces web en HTML, CSS et JavaScript.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #ECE6DB;
+      --paper-deep: #E1D9CA;
+      --ink: #2A2420;
+      --muted: #6A5F54;
+      --rule: #C4B9A8;
+      --moss: #4B5A45;
+
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --mono: "DM Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--moss); color: var(--paper); }
+
+    a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+    a:hover { color: var(--moss); text-decoration-color: var(--moss); }
+
+    :focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding-inline: var(--gutter); }
+
+    /* ---------- En-tête ---------- */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1.5rem;
+      padding-block: 1.75rem;
+    }
+    .top .mark { font-style: italic; font-weight: 500; text-decoration: none; }
+    .top nav { display: flex; gap: clamp(1rem, 3vw, 2rem); }
+    .top nav a { text-decoration: none; font-size: 1.05rem; }
+    .top nav a:hover { text-decoration: underline; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: min(78svh, 46rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-block: 3rem 5rem;
+    }
+
+    .name {
+      margin: 0;
+      font-weight: 300;
+      font-size: clamp(4.5rem, 17vw, 13rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+    }
+    .name .line {
+      display: block;
+      overflow: hidden;
+      padding-block: 0.12em 0.08em;
+      margin-block: -0.12em -0.08em;
+    }
+    .name .line:nth-child(2) { padding-left: clamp(1.5rem, 12vw, 9rem); }
+    .name .line span { display: inline-block; }
+
+    .intro {
+      max-width: 34ch;
+      margin: 3rem 0 0 auto;
+      font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
+      line-height: 1.4;
+    }
+    .where {
+      display: block;
+      margin-top: 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    /* Une seule animation : le nom se lève à l'ouverture de la page */
+    .js .name .line span { transform: translateY(108%); }
+    .js.ready .name .line span {
+      transform: none;
+      transition: transform 1.15s cubic-bezier(0.2, 0.7, 0.1, 1);
+    }
+    .js.ready .name .line:nth-child(2) span { transition-delay: 0.14s; }
+
+    /* ---------- Sections ---------- */
+    section { border-top: 1px solid var(--rule); padding-block: clamp(3rem, 7vw, 5.5rem); }
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+    .section-title {
+      margin: 0;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.5rem;
+      line-height: 1.2;
+    }
+    @media (min-width: 820px) {
+      .section-grid { grid-template-columns: 14rem minmax(0, 1fr); gap: 3rem; }
+    }
+
+    /* ---------- Projets ---------- */
+    .projects { list-style: none; margin: 0; padding: 0; }
+    .project { border-bottom: 1px solid var(--rule); }
+    .project:first-child { border-top: 1px solid var(--rule); }
+
+    .project summary {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: 0.5rem 1.5rem;
+      padding: 1.4rem 0;
+      cursor: pointer;
+      list-style: none;
+    }
+    .project summary::-webkit-details-marker { display: none; }
+    .project summary::after {
+      content: "+";
+      grid-column: 2;
+      grid-row: 1;
+      font-family: var(--mono);
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .project[open] summary::after { content: "\2212"; }
+
+    .project-title {
+      grid-column: 1;
+      font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+    .project summary:hover .project-title { color: var(--moss); }
+
+    .project-stack {
+      grid-column: 1 / -1;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .project-body { padding: 0 0 1.75rem; max-width: 56ch; }
+    .project-body p { margin: 0 0 1rem; }
+    .project[open] .project-body { animation: unfold 0.35s ease both; }
+    @keyframes unfold { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Parcours ---------- */
+    .path { display: grid; gap: 2.5rem; }
+    @media (min-width: 700px) { .path { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+    .path h3 { margin: 0 0 0.75rem; font-weight: 600; font-size: 1.2rem; }
+    .path p { margin: 0; max-width: 40ch; }
+    .tools { list-style: none; margin: 0; padding: 0; }
+    .tools li { padding: 0.35rem 0; border-bottom: 1px solid var(--rule); }
+    .tools li:last-child { border-bottom: 0; }
+    .tools small { font-family: var(--mono); font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
+
+    /* ---------- Contact ---------- */
+    .contact-line {
+      margin: 0 0 2rem;
+      font-weight: 300;
+      font-size: clamp(2.6rem, 8vw, 6rem);
+      line-height: 1;
+      letter-spacing: -0.015em;
+    }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
+
+    .copy {
+      font: inherit;
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--paper);
+      background: var(--ink);
+      border: 0;
+      padding: 0.85rem 1.4rem;
+      cursor: pointer;
+    }
+    .copy:hover { background: var(--moss); }
+    .contact-actions a { font-size: 1.15rem; }
+
+    footer { border-top: 1px solid var(--rule); padding-block: 1.75rem 2.5rem; color: var(--muted); font-size: 1rem; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 520px) {
+      .intro { margin-left: 0; }
+      .top { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .name .line span { transform: none; }
+      .js.ready .name .line span { transition: none; }
+      .project[open] .project-body { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="wrap top">
+    <a class="mark" href="#haut">Aïcha Sylla</a>
+    <nav aria-label="Navigation principale">
+      <a href="#projets">Projets</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="haut">
+    <div class="wrap hero">
+      <h1 class="name" aria-label="Aïcha Sylla">
+        <span class="line" aria-hidden="true"><span>Aïcha</span></span>
+        <span class="line" aria-hidden="true"><span>Sylla</span></span>
+      </h1>
+      <p class="intro">
+        Étudiante en génie logiciel, je dessine et j'écris des interfaces web en HTML, CSS et JavaScript.
+        <span class="where">Dakar, Sénégal</span>
+      </p>
+    </div>
+
+    <section id="projets" aria-labelledby="t-projets">
+      <div class="wrap section-grid">
+        <h2 class="section-title" id="t-projets">Projets</h2>
+        <ul class="projects">
+          <li>
+            <details class="project" open>
+              <summary>
+                <span class="project-title">Home &amp; Hearth</span>
+                <span class="project-stack">WordPress, WooCommerce, Pantheon</span>
+              </summary>
+              <div class="project-body">
+                <p>Une boutique en ligne de mobilier, rédigée en français et déployée sur Pantheon. Catalogue, fiches produits et parcours d'achat.</p>
+                <p><a href="#">Voir le site</a></p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="project">
+              <summary>
+                <span class="project-title">Daara, version Python</span>
+                <span class="project-stack">Python, Flask, PostgreSQL</span>
+              </summary>
+              <div class="project-body">
+                <p>Une application web collaborative pour gérer une école coranique. J'y ai pris en charge la couche de données : les modèles et l'ORM.</p>
+                <p><a href="#">Voir le code</a></p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="project">
+              <summary>
+                <span class="project-title">Daara, version Java</span>
+                <span class="project-stack">Java, Hibernate</span>
+              </summary>
+              <div class="project-body">
+                <p>Le même domaine, repensé en projet de groupe avec Java et Hibernate. J'ai construit les fondations techniques sur lesquelles l'équipe a travaillé.</p>
+                <p><a href="https://github.com/aichabk">Voir le code</a></p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="project">
+              <summary>
+                <span class="project-title">BiblioJDBC</span>
+                <span class="project-stack">Java, Maven, JDBC, PostgreSQL</span>
+              </summary>
+              <div class="project-body">
+                <p>La gestion d'une bibliothèque : livres, emprunts et retours, avec un accès aux données écrit en JDBC pur, sans framework.</p>
+                <p><a href="#">Voir le code</a></p>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="parcours" aria-labelledby="t-parcours">
+      <div class="wrap section-grid">
+        <h2 class="section-title" id="t-parcours">Parcours</h2>
+        <div class="path">
+          <div>
+            <h3>Formation</h3>
+            <p>Génie logiciel, deuxième année. Développement web, Java et Hibernate, réseaux et administration système.</p>
+          </div>
+          <div>
+            <h3>Ce que j'utilise</h3>
+            <ul class="tools">
+              <li>HTML, CSS, JavaScript</li>
+              <li>Java <small>Hibernate, JDBC</small></li>
+              <li>Python <small>Flask</small></li>
+              <li>PostgreSQL</li>
+              <li>Docker <small>Nginx</small></li>
+              <li>Linux <small>Debian, Apache, BIND</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="t-contact">
+      <div class="wrap section-grid">
+        <h2 class="section-title" id="t-contact">Contact</h2>
+        <div>
+          <p class="contact-line">Parlons de votre projet.</p>
+          <div class="contact-actions">
+            <button class="copy" type="button" data-copy="ton.email@exemple.com">
+              <span data-copy-label>Copier mon adresse e-mail</span>
+            </button>
+            <a href="https://github.com/aichabk">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="annee">2026</span> Aïcha Sylla</div>
+  </footer>
+
+  <script>
+    // Lance l'animation du nom une fois la page prête
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { document.documentElement.classList.add('ready'); });
+    });
+
+    document.getElementById('annee').textContent = new Date().getFullYear();
+
+    // Copie l'adresse e-mail, ou ouvre le client mail si la copie échoue
+    var bouton = document.querySelector('[data-copy]');
+    var etiquette = document.querySelector('[data-copy-label]');
+    var texteInitial = etiquette.textContent;
+
+    bouton.addEventListener('click', function () {
+      var adresse = bouton.dataset.copy;
+      navigator.clipboard.writeText(adresse).then(function () {
+        etiquette.textContent = 'Adresse copiée';
+        setTimeout(function () { etiquette.textContent = texteInitial; }, 2000);
+      }).catch(function () {
+        window.location.href = 'mailto:' + adresse;
+      });
+    });
+  </script>
+</body>
+</html>
