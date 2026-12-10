@@ -1,0 +1,816 @@
+/* =====================================
+   1. PALETTE ET STYLES GÉNÉRAUX
+===================================== */
+
+:root {
+    --bordeaux: #6B1D2E;
+    --bordeaux-profond: #4A1220;
+    --bordeaux-doux: #8A3446;
+    --rose: #F3E3E3;
+    --rose-poudre: #E8CDCF;
+    --rose-pale: #FBF4F3;
+    --texte: #3A1119;
+    --blanc: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Jost', Arial, sans-serif;
+    color: var(--texte);
+    background: var(--rose-pale);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    padding: 90px 8%;
+    scroll-margin-top: 80px;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    line-height: 1.2;
+}
+
+h2 {
+    color: var(--bordeaux);
+    font-size: 2.7rem;
+    margin-bottom: 25px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+/* =====================================
+   2. BARRE DE NAVIGATION
+===================================== */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 8%;
+    background: var(--bordeaux);
+    color: var(--blanc);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--rose);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--rose-poudre);
+}
+
+.nav-contact {
+    padding: 10px 20px;
+    border: 1px solid var(--rose-poudre);
+    border-radius: 30px;
+}
+
+/* =====================================
+   3. SECTION ACCUEIL
+===================================== */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 80px 10%;
+    background: var(--rose);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.petit-titre {
+    color: var(--bordeaux-doux);
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    color: var(--bordeaux);
+    margin-bottom: 10px;
+}
+
+.hero h2 {
+    font-size: 2rem;
+    color: var(--bordeaux-doux);
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    max-width: 550px;
+    font-size: 1.1rem;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.bouton {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.principal {
+    background: var(--bordeaux);
+    color: var(--blanc);
+}
+
+.principal:hover {
+    background: var(--bordeaux-profond);
+    transform: translateY(-3px);
+}
+
+.secondaire {
+    border: 1px solid var(--bordeaux);
+    color: var(--bordeaux);
+}
+
+.secondaire:hover {
+    background: var(--bordeaux);
+    color: var(--blanc);
+}
+
+.hero-social {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+    color: var(--bordeaux);
+    font-weight: 600;
+}
+
+.hero-social a:hover {
+    text-decoration: underline;
+}
+
+/* Image de présentation */
+
+.hero-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-cadre {
+    width: 300px;
+    height: 380px;
+    background: var(--bordeaux);
+    border-radius: 160px 160px 15px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 15px 15px 0 var(--rose-poudre);
+    overflow: hidden;
+}
+
+.initiale {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 9rem;
+    color: var(--rose);
+}
+
+.image-nom {
+    position: absolute;
+    bottom: 20px;
+    color: var(--blanc);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.petit-decor {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--bordeaux);
+    border-radius: 50%;
+}
+
+.decor-un {
+    top: -25px;
+    right: -25px;
+}
+
+.decor-deux {
+    bottom: -20px;
+    left: -30px;
+}
+
+/* =====================================
+   4. EN-TÊTES DES SECTIONS
+===================================== */
+
+.section-entete {
+    margin-bottom: 45px;
+}
+
+.section-entete p {
+    max-width: 600px;
+}
+
+.section-entete h2 {
+    position: relative;
+    display: inline-block;
+}
+
+.section-entete h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: var(--bordeaux-doux);
+    margin-top: 12px;
+}
+
+/* =====================================
+   5. À PROPOS
+===================================== */
+
+.apropos {
+    background: var(--rose-pale);
+}
+
+.apropos-contenu {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.apropos-texte p {
+    font-size: 1.05rem;
+}
+
+.apropos-citation {
+    padding: 35px;
+    background: var(--rose);
+    border-left: 5px solid var(--bordeaux);
+    border-radius: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--bordeaux);
+}
+
+.guillemet {
+    font-size: 3rem;
+    display: block;
+}
+
+.signature {
+    display: block;
+    text-align: right;
+    margin-top: 20px;
+    font-size: 1rem;
+}
+
+/* =====================================
+   6. SERVICES ET CENTRES D'INTÉRÊT
+===================================== */
+
+.services {
+    background: var(--rose);
+}
+
+.services-grille {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: var(--blanc);
+    padding: 30px;
+    border-radius: 12px;
+    border-bottom: 4px solid var(--bordeaux);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(74, 18, 32, 0.12);
+}
+
+.service-card h3 {
+    color: var(--bordeaux);
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+}
+
+.service-numero {
+    font-size: 2rem;
+    color: var(--rose-poudre);
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* =====================================
+   7. COMPÉTENCES
+===================================== */
+
+.competences {
+    background: var(--bordeaux);
+    color: var(--rose);
+}
+
+.competences h2 {
+    color: var(--rose);
+}
+
+.competences .section-entete h2::after {
+    background: var(--rose-poudre);
+}
+
+.competences .section-entete p {
+    color: var(--rose-poudre);
+}
+
+.competences-grille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.competence-card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.competence-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+}
+
+.competence-card h3 {
+    color: var(--rose);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.competence-categorie {
+    color: var(--rose-poudre);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+   8. FORMATION
+===================================== */
+
+.formation {
+    background: var(--rose-pale);
+}
+
+.formation-carte {
+    display: flex;
+    gap: 30px;
+    padding: 35px;
+    background: var(--blanc);
+    border-radius: 12px;
+    border-left: 5px solid var(--bordeaux);
+    box-shadow: 0 5px 20px rgba(74, 18, 32, 0.06);
+}
+
+.formation-date {
+    min-width: 130px;
+    color: var(--bordeaux);
+    font-weight: 700;
+}
+
+.formation-details h3 {
+    font-size: 1.8rem;
+    color: var(--bordeaux);
+}
+
+.etablissement {
+    color: var(--bordeaux-doux);
+    font-weight: 600;
+}
+
+.formation-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.formation-tags span {
+    padding: 6px 15px;
+    border-radius: 20px;
+    background: var(--rose);
+    color: var(--bordeaux);
+    font-size: 0.85rem;
+}
+
+/* =====================================
+   9. PROJETS
+===================================== */
+
+.projets {
+    background: var(--rose);
+}
+
+.projets-grille {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.projet-card {
+    background: var(--blanc);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    border: 1px solid var(--rose-poudre);
+}
+
+.projet-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(74, 18, 32, 0.12);
+}
+
+.projet-image {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bordeaux);
+    color: var(--rose);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+}
+
+.projet-deux {
+    background: var(--bordeaux-doux);
+}
+
+.projet-trois {
+    background: #87515C;
+}
+
+.projet-quatre {
+    background: var(--bordeaux-profond);
+}
+
+.projet-contenu {
+    padding: 25px;
+}
+
+.projet-contenu h3 {
+    font-size: 1.7rem;
+    color: var(--bordeaux);
+    margin-bottom: 10px;
+}
+
+.projet-type {
+    color: var(--bordeaux-doux);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.projet-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.projet-tags span {
+    padding: 5px 12px;
+    background: var(--rose);
+    color: var(--bordeaux);
+    font-size: 0.8rem;
+    border-radius: 20px;
+}
+
+/* =====================================
+   10. CENTRES D'INTÉRÊT
+===================================== */
+
+.interets {
+    background: var(--rose-pale);
+}
+
+.interets-liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.interets-liste span {
+    padding: 12px 25px;
+    background: var(--rose);
+    color: var(--bordeaux);
+    border: 1px solid var(--rose-poudre);
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.interets-liste span:hover {
+    background: var(--bordeaux);
+    color: var(--blanc);
+}
+
+/* =====================================
+   11. CONTACT
+===================================== */
+
+.contact {
+    background: var(--bordeaux);
+    color: var(--rose);
+    text-align: center;
+}
+
+.contact h2 {
+    color: var(--rose);
+}
+
+.contact .section-entete h2::after {
+    margin-left: auto;
+    margin-right: auto;
+    background: var(--rose-poudre);
+}
+
+.contact .section-entete p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-liens {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.contact-liens a {
+    padding: 13px 28px;
+    border: 1px solid var(--rose-poudre);
+    border-radius: 30px;
+    color: var(--rose);
+    transition: 0.3s;
+}
+
+.contact-liens a:hover {
+    background: var(--rose);
+    color: var(--bordeaux);
+}
+
+/* =====================================
+   12. PIED DE PAGE
+===================================== */
+
+.footer {
+    background: var(--bordeaux-profond);
+    color: var(--rose-poudre);
+    text-align: center;
+    padding: 25px;
+}
+
+.copyright {
+    font-size: 0.9rem;
+}
+
+/* =====================================
+   13. RESPONSIVE : TABLETTES
+===================================== */
+
+@media (max-width: 900px) {
+
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-buttons,
+    .hero-social {
+        justify-content: center;
+    }
+
+    .apropos-contenu {
+        grid-template-columns: 1fr;
+    }
+
+    .competences-grille {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =====================================
+   14. RESPONSIVE : TÉLÉPHONES
+===================================== */
+
+@media (max-width: 600px) {
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .header {
+        padding: 20px 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .hero h2 {
+        font-size: 1.6rem;
+    }
+
+    .image-cadre {
+        width: 230px;
+        height: 300px;
+    }
+
+    .services-grille,
+    .competences-grille,
+    .projets-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .formation-carte {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .apropos-citation {
+        padding: 25px;
+    }
+
+    h2 {
+        font-size: 2.2rem;
+    }
+}
+
+/* =====================================
+   15. ACCESSIBILITÉ
+===================================== */
+
+a:focus-visible {
+    outline: 3px solid var(--bordeaux-doux);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+/* CORRECTIONS POUR LA STRUCTURE HTML */
+
+/* Navigation */
+.navigation {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    list-style: none;
+}
+
+/* Titres */
+.hero h1 span {
+    display: block;
+    color: var(--bordeaux-doux);
+}
+
+.apropos-texte h3 {
+    font-size: 1.8rem;
+    color: var(--bordeaux);
+    margin-bottom: 20px;
+}
+
+/* Sections */
+.section {
+    width: 100%;
+}
+
+/* Compétences */
+.competences .petit-titre {
+    color: var(--rose-poudre);
+}
+
+/* Contact */
+.contact > .petit-titre {
+    display: block;
+    color: var(--rose-poudre);
+    margin-bottom: 20px;
+}
+
+.contact > h2 {
+    max-width: 750px;
+    margin: 0 auto 20px;
+}
+
+.contact > p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+.contact .bouton {
+    display: inline-block;
+}
+
+/* Pied de page */
+.footer .logo {
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.footer .logo span {
+    color: var(--rose-poudre);
+}
