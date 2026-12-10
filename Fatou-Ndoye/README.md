@@ -1,38 +1,43 @@
-# Portfolio personnel
+Portfolio personnel – Projet Docker
 
-## Fichiers
-- `index.html` : structure et contenu du site.
-- `style.css` : apparence, couleurs, responsive design et animations visuelles.
-- `script.js` : menu mobile et année automatique.
-- `Dockerfile` : instructions pour construire l'image Docker avec Nginx.
+Présentation
 
-## Lancer sans Docker
-Ouvrir `index.html` dans un navigateur.
+Création d’un site web personnel pour présenter un étudiant, ses compétences et ses réalisations.
 
-## Lancer avec Docker
-Depuis le dossier du projet :
+Technologies
 
-```bash
+* HTML
+* CSS
+* JavaScript
+* Docker
+* Nginx
+
+Lancement avec Docker
+
+Construire l’image :
+
 docker build -t mon-portfolio .
-docker run -d -p 8888:80 --name portfolio-web mon-portfolio
-```
 
-Ouvrir ensuite http://localhost:8888
+Démarrer le conteneur avec un volume :
 
-Pour arrêter le conteneur :
-```bash
-docker stop portfolio-web
-```
+docker run -d --name portfolio-web -p 8888:80 --mount "type=bind,source=$($PWD.Path),target=/usr/share/nginx/html" mon-portfolio
 
-Pour le supprimer :
-```bash
-docker rm portfolio-web
-```
+Accéder au site : http://localhost:8888
 
-Pour le relancer après l'avoir arrêté :
-```bash
-docker start portfolio-web
-```
+Modification du site
 
-## Personnalisation
-Remplacer les exemples de projets par des réalisations réellement effectuées et remplacer `ton.email@example.com` par une adresse email à utiliser.
+Les fichiers peuvent être modifiés directement dans VS Code.
+
+Après avoir enregistré avec Ctrl + S, actualiser le navigateur pour voir les changements, sans reconstruire l’image Docker.
+
+Gestion du conteneur
+
+Arrêter : docker stop portfolio-web
+
+Redémarrer : docker start portfolio-web
+
+Supprimer : docker rm -f portfolio-web
+
+Objectif
+
+Découvrir Docker, créer une image, lancer un conteneur, utiliser les ports et monter un volume pour modifier le site directement depuis l’ordinateur.
