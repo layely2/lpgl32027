@@ -14,7 +14,7 @@ Depuis le dossier du projet :
 
 ```bash
 docker build -t mon-portfolio .
-docker run -d -p 8080:80 --name portfolio-web mon-portfolio
+docker run -d -p 8888:80 --name portfolio-web mon-portfolio
 ```
 
 Ouvrir ensuite http://localhost:8888
