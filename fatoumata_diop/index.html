@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L3GL 2027</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    min-height:100vh;
+    padding:40px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.badge{
+    display:inline-block;
+    background:rgba(255,255,255,0.1);
+    color:#cbd5e1;
+    padding:8px 15px;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+h1{
+    text-align:center;
+    font-size:70px;
+    background:linear-gradient(to right,#ff8c69,#ff4d6d);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#cbd5e1;
+    font-size:18px;
+    margin-bottom:40px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+    margin-bottom:50px;
+}
+
+.card-stat{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.card-stat h2{
+    font-size:35px;
+    color:#fff;
+}
+
+.card-stat p{
+    color:#94a3b8;
+}
+
+.header-classe{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.search{
+    padding:12px;
+    border:none;
+    background:#1e293b;
+    color:white;
+    border-radius:10px;
+    width:300px;
+}
+
+.etudiants{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.avatar{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:bold;
+    color:white;
+    margin-bottom:15px;
+}
+
+.role{
+    color:#f59e0b;
+    margin:8px 0;
+    font-size:14px;
+}
+
+.quote{
+    color:#cbd5e1;
+    font-style:italic;
+    font-size:13px;
+}
+
+.a1{background:#3b82f6;}
+.a2{background:#ec4899;}
+.a3{background:#10b981;}
+.a4{background:#f59e0b;}
+.a5{background:#8b5cf6;}
+.a6{background:#06b6d4;}
+.a7{background:#ef4444;}
+.a8{background:#14b8a6;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="badge">
+🎓 ISI - Génie Logiciel - Promo 2026/2027
+</div>
+
+<h1>L3GL 2027</h1>
+
+<p class="subtitle">
+La super classe de Licence 3 Génie Logiciel : code, projets, soutenances et café ☕
+</p>
+
+<div class="stats">
+
+<div class="card-stat">
+<h2>12</h2>
+<p>Étudiants</p>
+</div>
+
+<div class="card-stat">
+<h2>1</h2>
+<p>Objectif : Licence</p>
+</div>
+
+<div class="card-stat">
+<h2>∞</h2>
+<p>Lignes de code</p>
+</div>
+
+<div class="card-stat">
+<h2>100%</h2>
+<p>Motivation</p>
+</div>
+
+</div>
+
+<div class="header-classe">
+<h2>👨‍💻 La Classe</h2>
+
+<input
+type="text"
+class="search"
+placeholder="Rechercher un étudiant..."
+onkeyup="rechercher()"
+id="search">
+</div>
+
+<div class="etudiants" id="liste">
+
+<div class="card">
+<div class="avatar a1">FD</div>
+<h3>Fatoumata Diop</h3>
+<p class="role">Développeuse Java</p>
+<p class="quote">« Une erreur est juste un bug temporaire. »</p>
+</div>
+
+<div class="card">
+<div class="avatar a2">MN</div>
+<h3>Moussa Ndiaye</h3>
+<p class="role">Délégué de classe</p>
+<p class="quote">« On push sur Git avant de dormir. »</p>
+</div>
+
+<div class="card">
+<div class="avatar a3">FS</div>
+<h3>Fatou Sow</h3>
+<p class="role">Reine du Back-End</p>
+<p class="quote">« PostgreSQL est mon meilleur ami. »</p>
+</div>
+
+<div class="card">
+<div class="avatar a4">IF</div>
+<h3>Ibrahima Fall</h3>
+<p class="role">Expert Docker</p>
+<p class="quote">« Ça marche sur ma machine. »</p>
+</div>
+
+<div class="card">
+<div class="avatar a5">AB</div>
+<h3>Aminata Ba</h3>
+<p class="role">Data & SQL</p>
+<p class="quote">« SELECT * FROM réussite »</p>
+</div>
+
+<div class="card">
+<div class="avatar a6">CM</div>
+<h3>Cheikh Mbaye</h3>
+<p class="role">Développeur Mobile</p>
+<p class="quote">« Flutter partout. »</p>
+</div>
+
+<div class="card">
+<div class="avatar a7">MD</div>
+<h3>Mariama Diallo</h3>
+<p class="role">UI/UX Designer</p>
+<p class="quote">« Le design compte aussi. »</p>
+</div>
+
+<div class="card">
+<div class="avatar a8">OG</div>
+<h3>Ousmane Gueye</h3>
+<p class="role">Chasseur de bugs</p>
+<p class="quote">« Aucun bug ne m'échappe. »</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+function rechercher() {
+let filtre = document
+.getElementById("search")
+.value
+.toUpperCase();
+
+let cartes = document.getElementsByClassName("card");
+
+for(let i=0;i<cartes.length;i++){
+
+let nom = cartes[i]
+.getElementsByTagName("h3")[0]
+.innerText
+.toUpperCase();
+
+if(nom.indexOf(filtre)>-1){
+cartes[i].style.display="";
+}
+else{
+cartes[i].style.display="none";
+}
+}
+}
+</script>
+
+</body>
+</html>

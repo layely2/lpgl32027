@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Soukeyna Gueye – Étudiante en Génie Logiciel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--pink:#ff8fb8;--pink-soft:#ffe3ee;--blue:#8fcdf5;--blue-soft:#e4f4ff;--ink:#2b2a4c;--muted:#6b6a8a;--card:#ffffff;--bg:#fff8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--pink-soft);display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;padding:6px 14px;border-radius:99px}
+nav a:hover{background:var(--pink-soft)}
+.hero{background:linear-gradient(135deg,var(--pink-soft) 0%,var(--blue-soft) 100%);padding:56px 24px 64px;text-align:center}
+.photo{width:160px;height:160px;margin:0 auto 22px;border-radius:50%;border:6px solid #fff;box-shadow:0 8px 24px rgba(255,143,184,.45);background:linear-gradient(135deg,var(--pink),var(--blue)) center/cover;display:grid;place-items:center;color:#fff;font-size:2.8rem;font-weight:800;cursor:pointer}
+.hero small{display:block;color:var(--muted);margin-top:-12px;margin-bottom:14px;font-size:.8rem}
+h1{margin:0;font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.1}
+.role{margin:10px 0 0;font-size:1.2rem;color:var(--muted)}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.badge{background:#fff;border:2px solid var(--pink);color:var(--ink);font-weight:700;padding:6px 16px;border-radius:99px;font-size:.92rem}
+.badge.b{border-color:var(--blue)}
+main{max-width:860px;margin:0 auto;padding:12px 22px 48px}
+section{padding-top:38px}
+h2{font-size:1.55rem;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:28px;border-radius:6px;background:linear-gradient(var(--pink),var(--blue))}
+.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(43,42,76,.07)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.fact{background:var(--card);border-radius:16px;padding:16px;text-align:center;box-shadow:0 4px 18px rgba(43,42,76,.07);border-top:5px solid var(--pink)}
+.fact:nth-child(even){border-top-color:var(--blue)}
+.fact b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.fact span{font-size:1.1rem;font-weight:700}
+.skill{margin-bottom:14px}
+.skill div{display:flex;justify-content:space-between;font-weight:600;margin-bottom:5px}
+.bar{height:10px;background:var(--blue-soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--blue))}
+.timeline{border-left:4px solid var(--pink-soft);margin-left:8px;padding-left:20px}
+.step{position:relative;margin-bottom:20px}
+.step::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--pink);border:3px solid #fff}
+.step b{display:block}.step em{color:var(--muted);font-style:normal;font-size:.9rem}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.proj{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(43,42,76,.07)}
+.proj h3{margin:0 0 6px;font-size:1.1rem}
+.proj p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.tags span{display:inline-block;background:var(--pink-soft);border-radius:99px;padding:2px 12px;font-size:.8rem;font-weight:600;margin:0 6px 6px 0}
+.tags span:nth-child(even){background:var(--blue-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{background:var(--card);border-radius:99px;padding:7px 16px;box-shadow:0 3px 12px rgba(43,42,76,.07);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.contact a{color:var(--ink);font-weight:700}
+.contact p{margin:6px 0}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:.9rem;background:linear-gradient(135deg,var(--pink-soft),var(--blue-soft))}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#apropos">À propos</a><a href="#formation">Formation</a><a href="#competences">Compétences</a>
+  <a href="#projets">Projets</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="hero">
+  <div class="photo" id="photo" title="Cliquez pour ajouter votre photo">SG</div>
+  <small>(clique sur le cercle pour mettre ta photo)</small>
+  <input type="file" id="file" accept="image/*">
+  <h1>Soukeyna Gueye</h1>
+  <p class="role">Étudiante en Génie Logiciel · Future développeuse</p>
+  <div class="badges">
+    <span class="badge">L3GL 2027</span>
+    <span class="badge b">ISI</span>
+    <span class="badge">Dakar, Sénégal</span>
+  </div>
+</header>
+
+<main>
+  <section id="apropos">
+    <h2>À propos de moi</h2>
+    <div class="card">
+      <p>Bonjour, je m’appelle <b>Soukeyna Gueye</b>, étudiante en Licence 3 Génie Logiciel à l’ISI (promo 2027).</p>
+      <p>Passionnée par la création d’applications web et mobiles, j’aime transformer une idée en un outil simple et utile. À l’ISI, je me forme au développement, aux bases de données et à la conception logicielle. Après ma licence, je souhaite poursuivre en Master et devenir développeuse full-stack.</p>
+    </div>
+    <div class="facts" style="margin-top:16px">
+      <div class="fact"><b>Filière</b><span>Génie Logiciel</span></div>
+      <div class="fact"><b>Niveau</b><span>Licence 3</span></div>
+      <div class="fact"><b>École</b><span>ISI</span></div>
+      <div class="fact"><b>Promotion</b><span>2027</span></div>
+    </div>
+  </section>
+
+  <section id="formation">
+    <h2>Formation</h2>
+    <div class="card timeline">
+      <div class="step"><b>Licence 3 Génie Logiciel</b><em>ISI · 2026 – 2027</em></div>
+      <div class="step"><b>Licence 2 Génie Logiciel</b><em>ISI · 2025 – 2026</em></div>
+      <div class="step"><b>Licence 1 Génie Logiciel</b><em>ISI · 2024 – 2025</em></div>
+      <div class="step"><b>Baccalauréat, série S2</b><em>Lycée de Dakar · 2024</em></div>
+    </div>
+  </section>
+
+  <section id="competences">
+    <h2>Compétences</h2>
+    <div class="two">
+      <div class="card">
+        <div class="skill"><div><span>HTML / CSS</span><span>80%</span></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="skill"><div><span>JavaScript</span><span>65%</span></div><div class="bar"><i style="width:65%"></i></div></div>
+        <div class="skill"><div><span>Java</span><span>70%</span></div><div class="bar"><i style="width:70%"></i></div></div>
+        <div class="skill"><div><span>SQL / Bases de données</span><span>70%</span></div><div class="bar"><i style="width:70%"></i></div></div>
+        <div class="skill"><div><span>Git / GitHub</span><span>60%</span></div><div class="bar"><i style="width:60%"></i></div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Langues</h3>
+        <ul class="chips"><li>Français</li><li>Wolof</li><li>Anglais</li></ul>
+        <h3>Qualités</h3>
+        <ul class="chips"><li>Travail en équipe</li><li>Curieuse</li><li>Organisée</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <h2>Projets</h2>
+    <div class="projects">
+      <article class="proj"><h3>Gestion des notes ISI</h3><p>Application web pour enregistrer les notes des étudiants et calculer automatiquement les moyennes. Projet réalisé en 2026.</p><div class="tags"><span>Java</span><span>MySQL</span><span>HTML</span></div></article>
+      <article class="proj"><h3>Boutique en ligne</h3><p>Site de vente avec catalogue de produits, panier et paiement simulé. Projet réalisé en 2025.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+      <article class="proj"><h3>Suivi de dépenses</h3><p>Application pour noter ses dépenses de la semaine et les afficher sous forme de graphiques. Projet réalisé en 2025.</p><div class="tags"><span>Python</span><span>SQLite</span><span>Git</span></div></article>
+    </div>
+  </section>
+
+  <section id="interets">
+    <h2>Centres d’intérêt</h2>
+    <ul class="chips"><li>Programmation</li><li>Lecture</li><li>Musique</li><li>Cuisine</li><li>Voyage</li></ul>
+  </section>
+
+  <section id="contact">
+    <h2>Me contacter</h2>
+    <div class="card contact">
+      <p>Email : <a href="mailto:soukeyna.gueye@exemple.com">soukeyna.gueye@exemple.com</a></p>
+      <p>Téléphone : +221 77 000 00 00</p>
+      <p>Ville : Dakar, Sénégal</p>
+      <p>LinkedIn / GitHub : <a href="#">github.com/soukeyna-gueye</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Soukeyna Gueye · L3GL 2027 · ISI</footer>
+
+<script>
+var p=document.getElementById("photo"),f=document.getElementById("file");
+p.onclick=function(){f.click()};
+f.onchange=function(){var x=f.files[0];if(!x)return;var r=new FileReader();
+r.onload=function(){p.style.backgroundImage="url("+r.result+")";p.textContent=""};r.readAsDataURL(x)};
+</script>
+</body>
+</html>

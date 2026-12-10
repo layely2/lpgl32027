@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Mouhamed Sene</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MHDev<span class="text-accent">X</span><span class="dot">.</span></div>
+        <ul class="menu">
+            <li><a href="#home" class="home active">Accueil</a></li>
+            <li><a href="#about" class="about">Compétences</a></li>
+            <li><a href="#projects" class="projects">Projets</a></li>
+            <li><a href="#contact" class="contact btn-nav">Me contacter</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-text">
+            <span class="subtitle">HELLO, MOI C'EST MOUHAMED SENE</span>
+            <h1>
+                JE SUIS UN <br>
+                <span class="outline">DÉVELOPPEUR FULLSTACK</span>
+            </h1>
+            <p>
+                Passionné par la logique backend et l'interactivité frontend.
+                Spécialisé en <strong>Python & JavaScript</strong>, je conçois des solutions modernes, du script d'automatisation à l'interface web dynamique.
+            </p>
+            
+            <div class="buttons-container">
+                <a href="#projects" class="btn-primary">Voir mes travaux</a>
+                <div class="socials">
+                    <a href="https://github.com/ton-github" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="image-wrapper">
+                <img src="images/moi.jpg" alt="Photo de Mouhamed">
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="section-padding bg-alt">
+        <div class="container">
+            <h2 class="section-title">Mes <span class="text-accent">Compétences</span></h2>
+            
+            <div class="skills-wrapper">
+                
+                <div class="skill-box">
+                    <div class="skill-header">
+                        <div class="icon-circle">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3>Backend & Logique</h3>
+                    </div>
+                    <p class="skill-desc">Conception d'architectures solides, création d'APIs et automatisation de tâches.</p>
+                    <div class="skill-tags">
+                        <span class="tech-tag python">Python 3</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Algorithmique</span>
+                        <span class="tech-tag">SQL</span>
+                        <span class="tech-tag">POO</span>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <div class="skill-header">
+                        <div class="icon-circle">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Frontend & UI</h3>
+                    </div>
+                    <p class="skill-desc">Création d'interfaces interactives, réactives et connectées aux données.</p>
+                    <div class="skill-tags">
+                        <span class="tech-tag js">JavaScript ES6+</span>
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3 / Flexbox</span>
+                        <span class="tech-tag">DOM Manipulation</span>
+                        <span class="tech-tag">Fetch API</span>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <div class="skill-header">
+                        <div class="icon-circle">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Outils & Workflow</h3>
+                    </div>
+                    <p class="skill-desc">Maîtrise de l'environnement de développement professionnel.</p>
+                    <div class="skill-tags">
+                        <span class="tech-tag linux">Linux / Bash</span>
+                        <span class="tech-tag git">Git & GitHub</span>
+                        <span class="tech-tag">VS Code</span>
+                        <span class="tech-tag">Terminal</span>
+                        <span class="tech-tag cplus">C++ (Scolaire)</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Projets <span class="text-accent">Récents</span></h2>
+            
+            <div class="projects-grid">
+                
+                <article class="project-card">
+                    <div class="card-img">
+                        <img src="images/projet1.jpg" alt="Dashboard System Monitor">
+                    </div>
+                    <div class="card-content">
+                        <h3>SysMonitor Dashboard</h3>
+                        <p class="project-tech">Python (Flask) • JavaScript • API</p>
+                        <p>Application fullstack de surveillance système en temps réel. Backend Python pour les données, Frontend JS pour la visualisation dynamique.</p>
+                        <a href="#" class="link-arrow">Voir sur GitHub <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="card-img">
+                        <img src="images/projet2.jpg" alt="Gestionnaire de Notes CLI">
+                    </div>
+                    <div class="card-content">
+                        <h3>Gestionnaire de Notes</h3>
+                        <p class="project-tech">Python • CLI • Persistance</p>
+                        <p>Outil en ligne de commande pour gérer une classe d'élèves, calculer les moyennes et sauvegarder les données dans des fichiers.</p>
+                        <a href="#" class="link-arrow">Voir sur GitHub <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="card-img">
+                        <img src="images/projet3.jpg" alt="Site Vitrine Responsive">
+                    </div>
+                    <div class="card-content">
+                        <h3>Site Vitrine Responsive</h3>
+                        <p class="project-tech">HTML5 • CSS3 • Design</p>
+                        <p>Intégration complète d'une maquette graphique moderne. Focus sur l'expérience utilisateur (UX) et l'adaptabilité mobile.</p>
+                        <a href="#" class="link-arrow">Voir le site <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container footer-content">
+            <h3>MHDevX<span class="dot">.</span></h3>
+            <p>Développeur passionné, prêt à coder le futur.</p>
+            <div class="socials-footer">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:tonemail@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="copyright">© 2026 Mouhamed Sene. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

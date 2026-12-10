@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adji Farimata Cissé – Licence 3 Génie Logiciel</title>
+  <style>
+    :root {
+      --nuit: #1e0b3a;
+      --aubergine: #2f1160;
+      --violet: #6d28d9;
+      --lilas: #c4b5fd;
+      --brume: #f4efff;
+      --encre: #2a1650;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--encre);
+      background: var(--brume);
+    }
+
+    /* En-tête */
+    header {
+      background: linear-gradient(160deg, var(--nuit) 0%, var(--aubergine) 55%, var(--violet) 130%);
+      color: #fff;
+      padding: clamp(2.5rem, 8vw, 5.5rem) 1.5rem clamp(3rem, 9vw, 6rem);
+    }
+    .hero {
+      max-width: 52rem;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: clamp(1.25rem, 4vw, 2.5rem);
+      flex-wrap: wrap;
+    }
+    .monogramme {
+      flex: 0 0 auto;
+      width: clamp(5.5rem, 16vw, 8rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      letter-spacing: 0.04em;
+      color: var(--nuit);
+      background: var(--lilas);
+      box-shadow: 0 0 0 0.45rem rgba(196, 181, 253, 0.25);
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      line-height: 1.1;
+    }
+    .hero p {
+      margin: 0.9rem 0 0;
+      max-width: 34rem;
+      color: #e5dcff;
+      font-size: clamp(1rem, 2.6vw, 1.2rem);
+    }
+
+    /* Contenu */
+    main {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 0 1.5rem 3rem;
+    }
+    section { padding-top: 2.75rem; }
+    h2 {
+      margin: 0 0 1rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--aubergine);
+    }
+    p { margin: 0 0 1rem; max-width: 40rem; }
+
+    .fiche {
+      margin: -2.2rem 0 0;
+      padding: 1.5rem 1.75rem;
+      background: #fff;
+      border-left: 0.4rem solid var(--violet);
+      border-radius: 0.6rem;
+      box-shadow: 0 0.6rem 2rem rgba(47, 17, 96, 0.14);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      gap: 1.1rem 1.5rem;
+    }
+    .fiche dt {
+      font-size: 0.9rem;
+      color: var(--violet);
+      font-weight: 600;
+    }
+    .fiche dd {
+      margin: 0.1rem 0 0;
+      font-weight: 600;
+      color: var(--nuit);
+    }
+
+    ul.competences {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+      max-width: 40rem;
+    }
+    ul.competences li {
+      padding-left: 1.4rem;
+      position: relative;
+    }
+    ul.competences li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.7em;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: var(--violet);
+    }
+
+    footer {
+      background: var(--nuit);
+      color: var(--lilas);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hero">
+      <div class="monogramme" aria-hidden="true">AFC</div>
+      <div>
+        <h1>Adji Farimata Cissé</h1>
+        <p>Étudiante en Licence 3 Génie Logiciel à l'Institut Supérieur d'Informatique (ISI).</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <dl class="fiche">
+      <div>
+        <dt>Prénom</dt>
+        <dd>Adji Farimata</dd>
+      </div>
+      <div>
+        <dt>Nom</dt>
+        <dd>Cissé</dd>
+      </div>
+      <div>
+        <dt>Classe</dt>
+        <dd>Licence 3</dd>
+      </div>
+      <div>
+        <dt>Filière</dt>
+        <dd>Génie Logiciel</dd>
+      </div>
+      <div>
+        <dt>Établissement</dt>
+        <dd>Institut Supérieur d'Informatique (ISI)</dd>
+      </div>
+    </dl>
+
+    <section>
+      <h2>Présentation</h2>
+      <p>Je m'appelle Adji Farimata Cissé. Je suis en troisième année de licence en Génie Logiciel à l'Institut Supérieur d'Informatique (ISI).</p>
+      <p>Passionnée par le développement logiciel, je m'attache à concevoir des applications fiables et bien structurées, de l'analyse du besoin jusqu'à la mise en production, et je me forme en continu aux nouvelles technologies et aux pratiques DevOps.</p>
+      <p>J'apprends à concevoir, développer et mettre en ligne des applications fiables. En ce moment, je découvre les outils DevOps, comme Docker, qui servent à faire tourner un programme de la même façon sur n'importe quel ordinateur.</p>
+    </section>
+
+    <section>
+      <h2>Ma filière : le Génie Logiciel</h2>
+      <p>Le Génie Logiciel est la discipline qui apprend à fabriquer des logiciels de façon méthodique, du besoin de départ jusqu'à l'application utilisée au quotidien.</p>
+      <ul class="competences">
+        <li>Analyser les besoins des utilisateurs et rédiger un cahier des charges.</li>
+        <li>Concevoir l'architecture d'une application et modéliser ses données.</li>
+        <li>Programmer, en travaillant en équipe et avec des outils de versionnage.</li>
+        <li>Tester le logiciel pour détecter les erreurs avant la mise en service.</li>
+        <li>Gérer des bases de données, par exemple avec Oracle et le langage SQL.</li>
+        <li>Déployer et maintenir les applications grâce au DevOps et à Docker.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Page servie par un conteneur Docker avec nginx.
+  </footer>
+
+</body>
+</html>

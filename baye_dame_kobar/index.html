@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baye Dame Kobar</title>
+  <style>
+    :root{--bg:#1b1b1d;--panel:#26262a;--line:#38383e;--text:#f2f2f3;--muted:#a9a9b1}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;background:var(--bg);color:var(--text);overflow-x:hidden;
+      font-family:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+      display:grid;place-items:center;padding:32px 22px}
+
+    /* cercles de fond animés */
+    .bg i{position:fixed;border-radius:50%;background:#ffffff09;z-index:0;animation:float 9s ease-in-out infinite}
+    .bg i:nth-child(1){width:520px;height:520px;right:-120px;top:-140px}
+    .bg i:nth-child(2){width:300px;height:300px;left:-80px;bottom:-60px;animation-delay:-4s}
+    @keyframes float{50%{transform:translateY(28px) scale(1.04)}}
+
+    .card{position:relative;z-index:1;width:min(1000px,100%);display:grid;grid-template-columns:1.15fr .85fr;
+      gap:48px;align-items:center}
+
+    /* apparition en cascade */
+    .up{opacity:0;transform:translateY(24px);animation:up .8s ease forwards}
+    .d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:.7s}.d5{animation-delay:.9s}
+    @keyframes up{to{opacity:1;transform:none}}
+
+    .hi{color:var(--muted);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:10px}
+    h1{font-family:"Ubuntu","Nunito",sans-serif;font-size:clamp(44px,7vw,80px);line-height:1;letter-spacing:-.04em}
+    h1 span{display:inline-block;border-bottom:3px solid #6a6a70;padding-bottom:4px}
+    .role{font-size:clamp(20px,2.6vw,28px);font-weight:300;margin:20px 0 14px}
+    .typed{font-weight:800;border-bottom:2px solid var(--muted)}
+    .cur{display:inline-block;width:2px;height:1em;background:var(--text);margin-left:2px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    .desc{color:#c9c9cf;font-size:17px;max-width:520px;margin-bottom:24px}
+
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+    .chips b{padding:8px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);
+      font-size:14px;transition:.25s}
+    .chips b:hover{transform:translateY(-3px);border-color:#fff}
+
+    .btns{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{padding:14px 28px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid #fff;transition:.25s;color:#fff}
+    .btn.p{background:#fff;color:#1b1b1d}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #00000066}
+    .btn.p:hover{background:transparent;color:#fff}
+
+    /* photo */
+    .photo-box{position:relative;max-width:380px;margin:auto;width:100%}
+    .photo-box:before{content:"";position:absolute;inset:24px -20px -20px 20px;background:var(--panel);border-radius:32px}
+    .photo{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;
+      background:linear-gradient(135deg,#3a3a40,#222226);display:grid;place-items:center;animation:bob 6s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(-10px)}}
+    .photo span{font-size:88px;font-weight:900;color:#ffffff30;letter-spacing:-.04em}
+    .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+
+    .foot{grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+
+    @media(max-width:800px){
+      .card{grid-template-columns:1fr;gap:36px;text-align:left}
+      .photo-box{max-width:300px;order:-1}
+    }
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}.up{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="bg"><i></i><i></i></div>
+
+  <main class="card">
+    <div>
+      <p class="hi up d1">Passionné d’informatique</p>
+      <h1 class="up d1">Baye <span>Dame</span></h1>
+      <p class="role up d2">Je suis <span class="typed" id="typed"></span><i class="cur"></i></p>
+      <p class="desc up d3">Je m’appelle Baye Dame Kobar, j’ai 22 ans et l’informatique est ma passion. J’aime apprendre, imaginer et créer des solutions numériques utiles. Curieux et motivé, je m’intéresse au développement web et aux nouvelles technologies, et je prends plaisir à transformer mes idées en projets concrets.</p>
+      <div class="chips up d4">
+        <b>JavaScript</b><b>React</b><b>PHP</b><b>Python</b><b>WordPress</b>
+      </div>
+      <div class="btns up d5">
+        <a class="btn p" href="https://github.com/Bayejunior-kbr" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="mailto:kobarbayedame6@gmail.com">Me contacter</a>
+      </div>
+    </div>
+
+    <div class="photo-box up d3">
+      <div class="photo">
+        <span>BDK</span>
+        <img src="images/moi.jpeg" alt="Baye Dame Kobar" onerror="this.remove()">
+      </div>
+    </div>
+
+    <p class="foot up d5">Baye Dame Kobar · 22 ans · Passionné d’informatique</p>
+  </main>
+
+  <script>
+    var items=["passionné d’informatique","curieux et créatif","développeur en devenir","toujours prêt à apprendre"];
+    var el=document.getElementById('typed'),i=0,j=0,del=false;
+    (function tick(){
+      var w=items[i];
+      el.textContent=w.slice(0,j);
+      if(!del&&j===w.length){del=true;return setTimeout(tick,1500)}
+      if(del&&j===0){del=false;i=(i+1)%items.length}
+      j+=del?-1:1;
+      setTimeout(tick,del?40:90);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jean Eric Lankiane Sane | Génie Logiciel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fond: #f5f7fc;
+    --texte: #17213d;
+    --bleu: #2438c9;
+    --jaune: #ffc83d;
+    --ligne: #cdd4ea;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #10162b; --texte: #e8ecfa; --ligne: #303a5e; color-scheme: dark; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--fond);
+    color: var(--texte);
+    font: 1.125rem/1.65 "Source Sans 3", system-ui, sans-serif;
+  }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; line-height: 1.1; }
+  .contenu { width: min(100% - 2.5rem, 760px); margin: 0 auto; }
+
+  header { background: var(--bleu); color: #fff; padding: 5rem 0 4rem; }
+  h1 { font-size: clamp(2.8rem, 10vw, 5.5rem); font-weight: 800; margin-bottom: 1.5rem; }
+  header p { max-width: 34rem; }
+  .bouton {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: .75rem 1.5rem;
+    background: var(--jaune);
+    color: #17213d;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .bouton:hover { filter: brightness(1.08); }
+  a:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; }
+
+  section { padding-top: 4rem; }
+  h2 { font-size: 2rem; margin-bottom: 1.5rem; }
+
+  .parcours { list-style: none; border-left: 3px solid var(--ligne); }
+  .parcours li { position: relative; padding: 0 0 2rem 1.75rem; }
+  .parcours li::before {
+    content: "";
+    position: absolute;
+    left: -10px; top: .15rem;
+    width: 17px; height: 17px;
+    border-radius: 50%;
+    background: var(--jaune);
+    border: 3px solid var(--fond);
+  }
+  h3 { font-size: 1.3rem; margin-bottom: .35rem; }
+
+  .domaines { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .domaines div { border-top: 3px solid var(--bleu); padding-top: .75rem; }
+
+  footer { margin-top: 4rem; padding: 3rem 0; border-top: 1px solid var(--ligne); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="contenu">
+    <h1>Jean Eric Lankiane Sane</h1>
+    <p>Étudiant en L3 Génie Logiciel à l’ISI Dakar. Je suis venu par curiosité, je suis resté par passion.</p>
+    <a class="bouton" href="#contact">Me contacter</a>
+  </div>
+</header>
+
+<main class="contenu">
+  <section>
+    <h2>Mon parcours</h2>
+    <ol class="parcours">
+      <li>
+        <h3>La curiosité</h3>
+        <p>Je voulais comprendre ce qui se cache derrière les applications et les sites que nous utilisons chaque jour. Le Génie Logiciel m’intriguait.</p>
+      </li>
+      <li>
+        <h3>Le déclic</h3>
+        <p>En découvrant la formation, je m’y suis plu. Voir quelques lignes de code devenir un outil qui fonctionne m’a donné envie d’aller plus loin.</p>
+      </li>
+      <li>
+        <h3>Aujourd’hui, en L3</h3>
+        <p>J’apprends à concevoir des logiciels fiables et utiles, pas seulement à écrire du code.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Ce qui m’intéresse</h2>
+    <div class="domaines">
+      <div>
+        <h3>Développement web</h3>
+        <p>Créer des interfaces claires et agréables à utiliser.</p>
+      </div>
+      <div>
+        <h3>Conception</h3>
+        <p>Analyser un besoin et le modéliser avant de coder.</p>
+      </div>
+      <div>
+        <h3>Bases de données</h3>
+        <p>Organiser l’information pour la retrouver efficacement.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="contenu">
+    <h2>Travaillons ensemble</h2>
+    <p>Je suis ouvert aux stages, aux projets entre étudiants et aux échanges.</p>
+    <!-- Remplace par ton adresse e-mail -->
+    <a class="bouton" href="mailto:ton.email@exemple.com">M’écrire un e-mail</a>
+  </div>
+</footer>
+
+</body>
+</html>
