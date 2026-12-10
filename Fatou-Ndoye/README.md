@@ -17,7 +17,7 @@ docker build -t mon-portfolio .
 docker run -d -p 8080:80 --name portfolio-web mon-portfolio
 ```
 
-Ouvrir ensuite http://localhost:8080
+Ouvrir ensuite http://localhost:8888
 
 Pour arrêter le conteneur :
 ```bash
