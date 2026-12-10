@@ -179,20 +179,6 @@
         }
         .tags span:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
 
-        /* Projets */
-        .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
-        .project {
-            border: 1px solid #e5e9f0;
-            border-radius: 12px;
-            padding: 22px;
-            border-top: 4px solid var(--accent);
-            transition: transform .25s, box-shadow .25s;
-        }
-        .project:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-        .project h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.05rem; }
-        .project p { color: var(--muted); font-size: .93rem; }
-        .project .stack { font-size: .8rem; color: var(--accent); font-weight: 600; letter-spacing: .4px; }
-
         /* Formation */
         .timeline { border-left: 3px solid var(--accent-soft); padding-left: 22px; }
         .timeline-item { position: relative; }
@@ -233,7 +219,6 @@
         section:nth-of-type(2) { animation-delay: .1s; }
         section:nth-of-type(3) { animation-delay: .2s; }
         section:nth-of-type(4) { animation-delay: .3s; }
-        section:nth-of-type(5) { animation-delay: .4s; }
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(24px); }
             to   { opacity: 1; transform: none; }
@@ -252,7 +237,6 @@
         <li><a href="#apropos">À propos</a></li>
         <li><a href="#formation">Formation</a></li>
         <li><a href="#competences">Compétences</a></li>
-        <li><a href="#projets">Projets</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
 </nav>
@@ -284,4 +268,64 @@
         <div class="facts">
             <div class="fact"><small>Localisation</small><strong>Dakar, Sénégal</strong></div>
             <div class="fact"><small>Parcours</small><strong>Génie Logiciel – L3</strong></div>
-            <div class="fact"><small>Atout
+            <div class="fact"><small>Atout</small><strong>Gestion de projet &amp; Git</strong></div>
+        </div>
+    </section>
+
+    <section id="formation">
+        <h2>Formation</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Licence 3 – Génie Logiciel</h3>
+                <span>ISI Dakar · En cours</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="competences">
+        <h2>Compétences</h2>
+        <div class="skills">
+            <div class="skill-group">
+                <h3>Langages</h3>
+                <div class="tags">
+                    <span>Java</span><span>Python</span><span>PHP</span><span>JavaScript</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3>Web &amp; Frameworks</h3>
+                <div class="tags">
+                    <span>Flask</span><span>HTML5</span><span>CSS3</span><span>PDO / MySQL</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3>Réseaux</h3>
+                <div class="tags">
+                    <span>Cisco</span><span>BIND9 (DNS)</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3>Outils</h3>
+                <div class="tags">
+                    <span>Git</span><span>Docker</span><span>IntelliJ IDEA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>Une opportunité, un stage ou un projet ? N'hésitez pas à m'écrire.</p>
+        <div class="contact-list">
+            <a href="mailto:adamssylla221@gmail.com">✉️ adamssylla221@gmail.com</a>
+            <a href="tel:+221777786961">📞 +221 77 778 69 61</a>
+            <a href="https://wa.me/221777786961" target="_blank" rel="noopener">💬 WhatsApp</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2026 Adama Sylla · Page servie par Docker + nginx
+</footer>
+
+</body>
+</html>
