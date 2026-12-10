@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abdoul Aziz ILANDA AFFO — Développeur & Créateur de contenu</title>
   <meta name="description" content="Portfolio d'Abdoul Aziz ILANDA AFFO, étudiant en Licence 3 Génie Logiciel : développement web et mobile, création de contenu numérique.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -62,12 +62,15 @@
         </div>
         <div class="showreel__frame">
           <video
-            src="presentation.mp4"
-            poster="presentation-poster.jpg"
+            src="presentation.mp4?v=3"
+            poster="presentation-poster.jpg?v=3"
             autoplay muted loop playsinline controls preload="metadata"
             aria-label="Vidéo de présentation d'Abdoul Aziz ILANDA AFFO : développement informatique et création de contenu">
             Votre navigateur ne peut pas lire cette vidéo.
           </video>
+          <button type="button" class="showreel__sound" id="activer-son">
+            <span aria-hidden="true">🔊</span> Écouter avec le son
+          </button>
         </div>
       </div>
     </section>
@@ -179,5 +182,21 @@
     </div>
   </footer>
 
+  <script>
+    // La vidéo démarre sans le son (règle des navigateurs) ; ce bouton la relance avec la voix.
+    (function () {
+      var video = document.querySelector('.showreel video');
+      var bouton = document.getElementById('activer-son');
+      bouton.addEventListener('click', function () {
+        video.currentTime = 0;
+        video.muted = false;
+        video.play();
+        bouton.hidden = true;
+      });
+      video.addEventListener('volumechange', function () {
+        bouton.hidden = !video.muted;
+      });
+    })();
+  </script>
 </body>
 </html>
