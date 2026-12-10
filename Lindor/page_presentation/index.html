@@ -3,79 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102a43">
-  <title>Bienvenue en L3GL</title>
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Portfolio de Pape Lindor Fall, étudiant en Licence 3 Génie Logiciel à l'Institut Supérieur d'Informatique de Dakar.">
+  <title>Pape Lindor Fall — Portfolio</title>
   <style>
-    :root { color-scheme: light; --navy:#102a43; --blue:#2864dc; --muted:#63758a; --paper:#f5f8fc; --line:#e4eaf1; }
+    :root { color-scheme:light; --ink:#172b27; --muted:#66736d; --paper:#f5f3ed; --card:#fffefa; --green:#245b49; --lime:#c7e27c; --line:#e5e4dc; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--navy); background:var(--paper); }
-    .wrap { width:min(1100px, calc(100% - 40px)); margin:auto; }
-    header { padding:22px 0; }
-    .brand { display:flex; align-items:center; gap:12px; font-weight:750; letter-spacing:.02em; }
-    .brand-mark { display:grid; place-items:center; width:42px; height:42px; color:white; background:var(--blue); border-radius:13px; font-size:14px; }
-    .brand small { display:block; margin-top:2px; color:var(--muted); font-weight:500; letter-spacing:0; }
-    .hero { position:relative; overflow:hidden; padding:72px 64px; border-radius:26px; color:white; background:linear-gradient(120deg,#102a43 0%,#174b79 58%,#2864dc 100%); }
-    .hero:after { content:"{}"; position:absolute; right:5%; top:5%; color:#ffffff12; font-size:210px; font-weight:800; line-height:1; transform:rotate(-12deg); }
-    .eyebrow { display:inline-flex; align-items:center; gap:9px; margin:0 0 20px; color:#b9d4ff; font-size:12px; font-weight:750; letter-spacing:.14em; text-transform:uppercase; }
-    .eyebrow:before { content:""; width:22px; height:2px; background:#74a6ff; }
-    h1 { position:relative; z-index:1; max-width:650px; margin:0; font-size:clamp(42px,7vw,76px); line-height:1.02; letter-spacing:-.055em; }
-    h1 span { color:#91b9ff; }
-    .intro { position:relative; z-index:1; max-width:570px; margin:22px 0 0; color:#d5e4f5; font-size:17px; line-height:1.7; }
-    .hero-note { position:relative; z-index:1; display:inline-flex; margin-top:30px; padding:11px 15px; border:1px solid #ffffff38; border-radius:999px; color:#edf5ff; font-size:13px; }
-    main { padding:48px 0 72px; }
-    .section-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:22px; }
-    h2 { margin:0; font-size:27px; letter-spacing:-.035em; }
-    .section-heading p { margin:7px 0 0; color:var(--muted); }
-    .count { padding:9px 13px; border:1px solid var(--line); border-radius:999px; background:white; color:var(--muted); font-size:12px; white-space:nowrap; }
-    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
-    .card { min-height:146px; padding:21px; border:1px solid var(--line); border-radius:17px; background:white; box-shadow:0 5px 18px #1c35500a; }
-    .card-top { display:flex; align-items:center; gap:13px; }
-    .avatar { display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:14px; background:#eaf1ff; color:#2864dc; font-size:14px; font-weight:800; }
-    .card:nth-child(3n+2) .avatar { background:#e7f6f1; color:#168365; }
-    .card:nth-child(3n) .avatar { background:#fff1df; color:#bd7017; }
-    .student-name { margin:0 0 6px; font-size:16px; font-weight:750; }
-    .role { display:inline-block; padding:5px 9px; border-radius:999px; background:#f1f4f8; color:#52667c; font-size:11px; font-weight:650; }
-    .note { margin:20px 0 0; color:var(--muted); font-size:13px; line-height:1.6; }
-    footer { padding:20px 0 30px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
-    @media(max-width:760px) { .hero { padding:52px 30px; } .hero:after { right:-8%; top:20%; font-size:150px; } .grid { grid-template-columns:repeat(2,1fr); } }
-    @media(max-width:520px) { .wrap { width:min(100% - 28px,1100px); } .hero { padding:43px 23px; border-radius:20px; } .intro { font-size:15px; } .section-heading { align-items:start; flex-direction:column; } .grid { grid-template-columns:1fr; } main { padding-top:36px; } }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color:inherit; }
+    .wrap { width:min(1120px,calc(100% - 48px)); margin-inline:auto; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:25px 0; }
+    .brand { display:flex; align-items:center; gap:11px; font-size:14px; font-weight:800; letter-spacing:-.02em; }
+    .brand-mark { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; color:var(--card); background:var(--green); font-size:12px; }
+    nav { display:flex; gap:28px; color:#52615a; font-size:13px; font-weight:650; }
+    nav a { text-decoration:none; } nav a:hover { color:var(--green); }
+    .hero { display:grid; grid-template-columns:1.18fr .82fr; align-items:center; gap:48px; min-height:490px; padding:66px 0 76px; }
+    .eyebrow { display:flex; align-items:center; gap:10px; margin:0 0 20px; color:var(--green); font-size:12px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .eyebrow:before { content:""; width:25px; height:2px; background:var(--green); }
+    h1 { max-width:680px; margin:0; font-size:clamp(48px,7.2vw,86px); line-height:.99; letter-spacing:-.075em; }
+    h1 span { color:var(--green); }
+    .hero-copy { max-width:575px; margin:25px 0 0; color:#5d6b64; font-size:17px; line-height:1.75; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:29px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 19px; border:1px solid var(--green); border-radius:999px; background:var(--green); color:white; font-size:13px; font-weight:750; text-decoration:none; transition:transform .2s,background .2s; }
+    .button:hover { transform:translateY(-2px); background:#194b3a; }
+    .button.secondary { background:transparent; color:var(--green); }
+    .portrait { position:relative; display:grid; place-items:center; min-height:330px; border-radius:42% 42% 24px 24px; overflow:hidden; background:#dfe9d2; }
+    .portrait:before,.portrait:after { content:""; position:absolute; border:1px solid #245b4924; border-radius:50%; }
+    .portrait:before { width:270px; height:270px; }
+    .portrait:after { width:355px; height:355px; }
+    .portrait-inner { position:relative; z-index:1; display:grid; place-items:center; width:205px; height:205px; border-radius:50%; background:var(--green); color:var(--lime); font-size:62px; font-weight:850; letter-spacing:-.08em; box-shadow:0 22px 60px #173c2e24; }
+    .portrait-tag { position:absolute; z-index:2; right:8%; bottom:12%; padding:11px 15px; border:1px solid #ffffff9c; border-radius:999px; background:#fffefaeb; color:var(--green); font-size:12px; font-weight:750; }
+    .section { padding:72px 0; border-top:1px solid var(--line); }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:30px; }
+    .section-label { margin:0 0 9px; color:var(--green); font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    h2 { margin:0; font-size:clamp(30px,4vw,43px); letter-spacing:-.055em; }
+    .section-sub { max-width:390px; margin:0; color:var(--muted); font-size:14px; line-height:1.7; }
+    .about-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:18px; }
+    .about-card,.education-card,.skill-card,.soft-card { border:1px solid var(--line); border-radius:20px; background:var(--card); }
+    .about-card { padding:30px; }
+    .about-card p { margin:0; color:#55635d; font-size:16px; line-height:1.9; }
+    .education-card { display:flex; flex-direction:column; justify-content:space-between; min-height:220px; padding:27px; background:var(--green); color:white; }
+    .education-card .kicker { color:#c8df9c; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .education-card h3 { margin:30px 0 8px; font-size:21px; letter-spacing:-.03em; }
+    .education-card p { margin:0; color:#d5e2da; font-size:14px; line-height:1.6; }
+    .skills-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:15px; }
+    .skill-card { padding:24px; }
+    .skill-card h3 { display:flex; align-items:center; gap:10px; margin:0 0 17px; font-size:16px; }
+    .skill-icon { display:grid; place-items:center; width:32px; height:32px; border-radius:10px; background:#eaf0df; color:var(--green); font-size:13px; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .tag { padding:8px 11px; border:1px solid #e9e9e1; border-radius:999px; background:#faf9f4; color:#506058; font-size:12px; font-weight:650; }
+    .soft-card { display:grid; grid-template-columns:repeat(3,1fr); gap:0; overflow:hidden; }
+    .soft-item { display:flex; align-items:center; gap:12px; min-height:76px; padding:18px 20px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); color:#52615a; font-size:14px; font-weight:650; }
+    .soft-item:nth-child(3n) { border-right:0; }
+    .soft-item:nth-last-child(-n+3) { border-bottom:0; }
+    .check { display:grid; place-items:center; flex:none; width:23px; height:23px; border-radius:50%; background:#edf3e2; color:var(--green); font-size:12px; }
+    .languages { display:flex; flex-wrap:wrap; gap:12px; }
+    .language { flex:1; min-width:220px; padding:22px 24px; border:1px solid var(--line); border-radius:17px; background:var(--card); }
+    .language strong { display:block; margin-bottom:6px; font-size:16px; }
+    .language span { color:var(--muted); font-size:13px; }
+    footer { display:flex; justify-content:space-between; gap:16px; padding:24px 0 32px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+    @media(max-width:760px) { .wrap { width:min(100% - 36px,1120px); } nav { gap:15px; } .hero { grid-template-columns:1fr .72fr; gap:25px; min-height:420px; } .portrait { min-height:260px; } .portrait-inner { width:155px; height:155px; font-size:48px; } .portrait:before { width:210px; height:210px; } .portrait:after { width:275px; height:275px; } .about-grid { grid-template-columns:1fr; } }
+    @media(max-width:560px) { header { align-items:flex-start; } nav { gap:12px; padding-top:12px; font-size:11px; } .hero { grid-template-columns:1fr; padding:45px 0 55px; } .hero-copy { font-size:15px; } .portrait { min-height:250px; } .portrait-tag { right:15%; } .section { padding:54px 0; } .section-head { align-items:flex-start; flex-direction:column; } .skills-grid { grid-template-columns:1fr; } .soft-card { grid-template-columns:1fr 1fr; } .soft-item,.soft-item:nth-child(3n) { border-right:1px solid var(--line); border-bottom:1px solid var(--line); } .soft-item:nth-child(2n) { border-right:0; } .soft-item:nth-last-child(-n+3) { border-bottom:1px solid var(--line); } .soft-item:nth-last-child(-n+2) { border-bottom:0; } footer { flex-direction:column; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
   </style>
 </head>
 <body>
   <header class="wrap">
-    <div class="brand"><span class="brand-mark">L3GL</span><span>Classe L3GL<small>Genie Logiciel · Promotion</small></span></div>
+    <a class="brand" href="#accueil" aria-label="Retour à l'accueil"><span class="brand-mark">PLF</span><span>Pape Lindor Fall</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#profil">Profil</a><a href="#competences">Compétences</a><a href="#qualites">Qualités</a>
+    </nav>
   </header>
-  <section class="hero wrap" aria-labelledby="welcome-title">
-    <p class="eyebrow">Une classe, des idées, un avenir</p>
-    <h1 id="welcome-title">Bienvenue<br>en <span>L3GL.</span></h1>
-    <p class="intro">Une nouvelle année pour apprendre, créer et avancer ensemble. Découvrez les étudiants et les rôles qui font vivre notre classe.</p>
-    <div class="hero-note">Génie logiciel · Promotion L3</div>
-  </section>
-  <main class="wrap">
-    <div class="section-heading">
-      <div><h2>Notre équipe</h2></div>
-      <span class="count">Liste des étudiants</span>
-    </div>
-    <div class="grid" id="students"></div>
-  </main>
-  <footer><div class="wrap">Classe L3GL · Apprendre ensemble, construire demain.</div></footer>
-  <script>
-    const students = [
-      { name: "Malick Diagne", role: "Délégué(e) de classe" },
-      { name: "Malick Diop", role: "Délégué(e) adjoint(e)" },
-      { name: "Gorgui Boye", role: "Responsable communication" },
-      { name: "Ibrahima BA", role: "Responsable pédagogique" },
-      { name: "Babacar Samb", role: "Responsable matériel" },
-      { name: "Birame Ndao", role: "Responsable événements" }
-    ];
-    const initials = name => name.split(/\s+/).slice(-2).map(part => part[0]).join("").toUpperCase();
-    document.querySelector("#students").innerHTML = students.map(student => `
-      <article class="card">
-        <div class="card-top">
-          <div class="avatar" aria-hidden="true">${initials(student.name)}</div>
-          <div><h3 class="student-name">${student.name}</h3><span class="role">${student.role}</span></div>
+  <main>
+    <section class="hero wrap" id="accueil" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Étudiant · Développeur web junior</p>
+        <h1 id="hero-title">Pape Lindor<br><span>Fall.</span></h1>
+        <p class="hero-copy">Étudiant en Licence 3 Génie Logiciel, motivé par le développement web et la création de solutions numériques utiles.</p>
+        <div class="hero-actions"><a class="button" href="#profil">Découvrir mon profil <span aria-hidden="true">&nbsp;↘</span></a><a class="button secondary" href="#competences">Mes compétences</a></div>
+      </div>
+      <div class="portrait" aria-label="Monogramme de Pape Lindor Fall"><div class="portrait-inner" aria-hidden="true">PLF</div><span class="portrait-tag">Génie Logiciel · L3</span></div>
+    </section>
+
+    <section class="section" id="profil" aria-labelledby="profil-title">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">À propos</p><h2 id="profil-title">Mon profil</h2></div><p class="section-sub">Un parcours orienté vers le développement full-stack et l’apprentissage continu.</p></div>
+        <div class="about-grid">
+          <article class="about-card"><p>Étudiant en 3e année de Licence en Génie Logiciel à l'Institut Supérieur d'Informatique de Dakar, je suis un développeur web junior motivé, rigoureux et orienté résultats. Passionné par le développement full-stack et la création de solutions numériques à fort impact, je cherche à rejoindre une équipe dynamique pour contribuer à des projets ambitieux et continuer à progresser.</p></article>
+          <aside class="education-card"><span class="kicker">Formation actuelle</span><div><h3>Licence 3 Génie Logiciel</h3><p>Institut Supérieur d'Informatique de Dakar</p></div></aside>
         </div>
-      </article>`).join("");
-  </script>
+      </div>
+    </section>
+
+    <section class="section" id="competences" aria-labelledby="competences-title">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">Outils & savoir-faire</p><h2 id="competences-title">Compétences</h2></div><p class="section-sub">Les technologies et outils que j’utilise et que je développe au fil de ma formation.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card"><h3><span class="skill-icon">&lt;/&gt;</span>Développement</h3><div class="tags"><span class="tag">Python</span><span class="tag">HTML</span><span class="tag">CSS</span></div></article>
+          <article class="skill-card"><h3><span class="skill-icon">✳</span>Frameworks</h3><div class="tags"><span class="tag">Angular · bases</span><span class="tag">Bootstrap</span></div></article>
+          <article class="skill-card"><h3><span class="skill-icon">▤</span>Bases de données</h3><div class="tags"><span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">Firebase</span></div></article>
+          <article class="skill-card"><h3><span class="skill-icon">▣</span>Outils bureautiques</h3><div class="tags"><span class="tag">Word</span><span class="tag">Excel</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="qualites" aria-labelledby="qualites-title">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">Ma façon de travailler</p><h2 id="qualites-title">Qualités humaines</h2></div><p class="section-sub">Des qualités que je mets au service du travail en équipe et de la résolution de problèmes.</p></div>
+        <div class="soft-card">
+          <div class="soft-item"><span class="check">✓</span>Esprit d'équipe</div><div class="soft-item"><span class="check">✓</span>Capacité d'adaptation</div><div class="soft-item"><span class="check">✓</span>Rigueur & fiabilité</div>
+          <div class="soft-item"><span class="check">✓</span>Résolution de problèmes</div><div class="soft-item"><span class="check">✓</span>Créativité</div><div class="soft-item"><span class="check">✓</span>Autonomie</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="langues" aria-labelledby="langues-title">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">Communication</p><h2 id="langues-title">Langues</h2></div></div>
+        <div class="languages"><div class="language"><strong>Français</strong><span>Langue maternelle</span></div><div class="language"><strong>Anglais</strong><span>Niveau professionnel</span></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year"></span> Pape Lindor Fall</span><span>Portfolio · Génie Logiciel</span></footer>
+  <script>document.querySelector('#year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
