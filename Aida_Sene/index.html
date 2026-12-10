@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aissatou Sene | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="nav">
+ <div class="container nav-inner">
+  <a href="#accueil" class="logo">Aissatou<b>.</b></a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <div class="links" id="links">
+   <a href="#apropos">À propos</a>
+   <a href="#competences">Compétences</a>
+   <a href="#projets">Projets</a>
+   <a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="accueil">
+ <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+ <div class="container hero-grid">
+  <div>
+   <div class="hello load d1">Bonjour, je suis</div>
+   <h1 class="load d2">Aissatou Sene</h1>
+   <div class="role load d3">Je suis <span id="typed"></span></div>
+   <p class="load d4">Étudiante en Génie Logiciel à l'ISI Dakar. Je transforme des idées en applications web et desktop, de la base de données jusqu'à l'interface.</p>
+   <div class="btns load d5">
+    <a href="#projets" class="btn btn-main">Voir mes projets</a>
+    <a href="#contact" class="btn btn-ghost">Me contacter</a>
+   </div>
+  </div>
+  <div class="avatar load d3">AS</div>
+ </div>
+</header>
+
+<section id="apropos">
+ <div class="container about-grid">
+  <div class="reveal">
+   <h2 class="title">À propos de moi</h2>
+   <p class="sub">Curieuse et rigoureuse, j'aime comprendre comment les choses fonctionnent avant de les construire. Je modélise, je code, je teste et je déploie, aujourd'hui avec Docker et Git.</p>
+   <p class="sub">Je cherche à progresser sur des projets concrets et en équipe, et je suis ouverte aux stages.</p>
+  </div>
+  <div class="facts reveal">
+   <div class="fact"><strong class="count" data-to="5">0</strong><p>Projets réalisés</p></div>
+   <div class="fact"><strong class="count" data-to="9">0</strong><p>Technologies</p></div>
+   <div class="fact"><strong>ISI</strong><p>Dakar, Sénégal</p></div>
+   <div class="fact"><strong>GL</strong><p>Génie Logiciel</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="competences">
+ <div class="container reveal">
+  <h2 class="title">Compétences</h2>
+  <p class="sub">Les langages et outils que j'utilise dans mes projets.</p>
+  <div class="skills-grid">
+   <div class="skill"><div class="skill-top"><span>HTML / CSS / JavaScript</span><span>85%</span></div><div class="bar"><div class="fill" data-w="85"></div></div></div>
+   <div class="skill"><div class="skill-top"><span>Python / Flask</span><span>75%</span></div><div class="bar"><div class="fill" data-w="75"></div></div></div>
+   <div class="skill"><div class="skill-top"><span>PHP / PDO</span><span>70%</span></div><div class="bar"><div class="fill" data-w="70"></div></div></div>
+   <div class="skill"><div class="skill-top"><span>PostgreSQL</span><span>75%</span></div><div class="bar"><div class="fill" data-w="75"></div></div></div>
+   <div class="skill"><div class="skill-top"><span>C# Windows Forms</span><span>65%</span></div><div class="bar"><div class="fill" data-w="65"></div></div></div>
+   <div class="skill"><div class="skill-top"><span>Docker / Git</span><span>60%</span></div><div class="bar"><div class="fill" data-w="60"></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="projets">
+ <div class="container">
+  <div class="reveal">
+   <h2 class="title">Mes projets</h2>
+   <p class="sub">Une sélection de projets réalisés pendant ma formation.</p>
+   <div class="filters">
+    <button class="active" data-f="tous">Tous</button>
+    <button data-f="web">Web</button>
+    <button data-f="desktop">Desktop</button>
+    <button data-f="cms">CMS</button>
+   </div>
+  </div>
+  <div class="projects">
+   <div class="card reveal" data-cat="web" style="--accent:var(--violet)"><div class="icon">🏫</div><h3>GestionDaraa</h3><p>Application de gestion scolaire : élèves, classes et suivi.</p><div class="tags"><span>Python</span><span>Flask</span><span>PostgreSQL</span></div></div>
+   <div class="card reveal" data-cat="cms" style="--accent:var(--coral)"><div class="icon">📚</div><h3>EbookNet</h3><p>Librairie en ligne avec catalogue et boutique.</p><div class="tags"><span>WordPress</span><span>WooCommerce</span></div></div>
+   <div class="card reveal" data-cat="web" style="--accent:var(--mint)"><div class="icon">🗂️</div><h3>CRUD Étudiants</h3><p>Ajout, modification et suppression d'étudiants.</p><div class="tags"><span>PHP</span><span>PDO</span><span>PostgreSQL</span></div></div>
+   <div class="card reveal" data-cat="desktop" style="--accent:var(--violet)"><div class="icon">🧮</div><h3>Applications C#</h3><p>Exercices et calculatrice en Windows Forms.</p><div class="tags"><span>C#</span><span>Visual Studio</span></div></div>
+   <div class="card reveal" data-cat="web" style="--accent:var(--coral)"><div class="icon">🐳</div><h3>Site de la promotion L3GL</h3><p>Site de présentation de la classe, conteneurisé avec Docker.</p><div class="tags"><span>HTML</span><span>JavaScript</span><span>Docker</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="contact-box reveal">
+   <h2 class="title">Travaillons ensemble</h2>
+   <p class="sub">Un stage, un projet ou une question ? Écrivez-moi.</p>
+   <div class="contact-links">
+    <a href="mailto:votre.email@exemple.com">✉️ Email</a>
+    <a href="https://github.com/As-419" target="_blank">💻 GitHub</a>
+    <a href="#accueil">📍 Dakar, Sénégal</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>© 2026 Aissatou Sene · Étudiante en Génie Logiciel</footer>
+
+<script>
+// Texte qui s'écrit tout seul
+const mots=["développeuse web","étudiante en Génie Logiciel","passionnée de code","future ingénieure logiciel"];
+let i=0,j=0,efface=false;const typed=document.getElementById("typed");
+function taper(){const m=mots[i];typed.textContent=m.slice(0,j);
+ if(!efface&&j<m.length){j++;setTimeout(taper,90)}
+ else if(!efface){efface=true;setTimeout(taper,1500)}
+ else if(j>0){j--;setTimeout(taper,45)}
+ else{efface=false;i=(i+1)%mots.length;setTimeout(taper,300)}}
+taper();
+
+// Navigation + barre de progression
+const nav=document.getElementById("nav"),prog=document.getElementById("progress");
+addEventListener("scroll",()=>{nav.classList.toggle("scrolled",scrollY>40);
+ prog.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+"%"});
+
+// Menu mobile
+const links=document.getElementById("links");
+document.getElementById("burger").onclick=()=>links.classList.toggle("open");
+links.querySelectorAll("a").forEach(a=>a.onclick=()=>links.classList.remove("open"));
+
+// Apparition au défilement, barres et compteurs
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add("show");
+ el.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%");
+ el.querySelectorAll(".count").forEach(c=>{let n=0;const to=+c.dataset.to;const t=setInterval(()=>{c.textContent=++n;if(n>=to)clearInterval(t)},120)});
+ obs.unobserve(el)}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+
+// Filtres des projets
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
+ document.querySelector(".filters .active").classList.remove("active");b.classList.add("active");
+ document.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",b.dataset.f!=="tous"&&c.dataset.cat!==b.dataset.f))});
+</script>
+</body>
+</html>
