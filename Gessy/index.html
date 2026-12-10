@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062e33">
+  <title>Gevy | Étudiant L2 Génie Logiciel, ISI Dakar</title>
+  <meta name="description"
+    content="Page de présentation de Gevy, étudiant en Licence Génie Logiciel à ISI Dakar : projets, compétences et parcours.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=arrow_forward,code,contrast,location_on,mail&display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-nav sticky-top" data-bs-theme="dark">
+    <nav class="navbar navbar-expand-md">
+      <div class="container">
+        <a class="navbar-brand brand" href="#accueil" id="logo">gevy</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <div class="d-flex align-items-center gap-2 ms-auto mt-3 mt-md-0">
+            <button id="theme" class="btn btn-outline-light btn-sm rounded-circle" aria-label="Changer de thème"><span
+                class="material-symbols-outlined" aria-hidden="true">contrast</span></button>
+            <a class="btn btn-amber rounded-pill px-4" href="#contact"><span class="material-symbols-outlined"
+                aria-hidden="true">mail</span>Contact</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="hero-name"><span id="nom-complet">Gevy</span> · L2 Génie Logiciel · ISI Dakar</p>
+            <h1 class="display-3 mb-4">Des lignes de code qui compilent parfois du premier coup.</h1>
+            <p class="fs-5 hero-text mb-4">Chaque message d'erreur me fait gagner un réflexe de plus, tranquillement
+              depuis Dakar.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-amber btn-lg rounded-pill px-4" href="#contact">Me contacter<span
+                  class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+              <a class="btn btn-outline-light btn-lg rounded-pill px-4" id="lien-github"
+                href="https://github.com/Gessy05" target="_blank" rel="noopener"><span class="material-symbols-outlined"
+                  aria-hidden="true">code</span>Mon GitHub</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="editor shadow-lg" aria-label="Mini-jeu Snake interactif">
+              <div class="editor-bar">
+                <span></span><span></span><span></span>
+                <div class="snake-hud ms-auto">
+                  <span id="snake-mode" class="badge-mode">AUTO</span>
+                  <span class="score-label">Score : <strong id="snake-score">0</strong></span>
+                </div>
+              </div>
+              <div class="snake-stage">
+                <canvas id="snake-canvas" width="420" height="260" aria-label="Plateau du jeu Snake"></canvas>
+                <div id="snake-overlay" class="snake-overlay d-none">
+                  <p class="mb-2 fw-bold">Game Over</p>
+                  <button id="snake-restart" type="button"
+                    class="btn btn-amber btn-sm rounded-pill px-3">Rejouer</button>
+                </div>
+              </div>
+              <div class="editor-foot">
+                <span class="hint">Flèches / ZQSD pour jouer</span>
+                <div class="d-pad" aria-label="Contrôles directionnels">
+                  <button type="button" data-dir="UP" aria-label="Haut">▲</button>
+                  <button type="button" data-dir="LEFT" aria-label="Gauche">◀</button>
+                  <button type="button" data-dir="DOWN" aria-label="Bas">▼</button>
+                  <button type="button" data-dir="RIGHT" aria-label="Droite">▶</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="cta">
+      <div class="container text-center">
+        <h2 class="display-5 mb-3">Une question, une idée de projet ?</h2>
+        <p class="fs-5 hero-text mb-4">Écris-moi, je réponds avec plaisir.</p>
+        <a class="btn btn-amber btn-lg rounded-pill px-5" id="lien-mail" href="mailto:ton.email@exemple.com"><span
+            class="material-symbols-outlined" aria-hidden="true">mail</span>Envoyer un e-mail</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-bs-theme="dark">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <p class="brand fs-4 mb-2" id="logo-footer">Gevy</p>
+          <p class="footer-muted mb-0">Étudiant en Licence Génie Logiciel à ISI Dakar.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <p class="footer-head">Navigation</p>
+          <ul class="list-unstyled mb-0">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <p class="footer-head">Me retrouver</p>
+          <ul class="list-unstyled mb-0">
+            <li><span class="material-symbols-outlined" aria-hidden="true">code</span><a id="lien-github-3"
+                href="https://github.com/Gessy05" target="_blank" rel="noopener">GitHub : Gessy05</a></li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">mail</span><a id="lien-mail-2"
+                href="mailto:ton.email@exemple.com">E-mail</a></li>
+            <li class="footer-muted"><span class="material-symbols-outlined" aria-hidden="true">location_on</span>Dakar,
+              Sénégal</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-muted small border-top border-secondary-subtle pt-3 mt-4 mb-0"><span id="annee"></span> © Page
+        étudiant · ISI Dakar</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

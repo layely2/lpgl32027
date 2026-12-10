@@ -1,0 +1,278 @@
+:root {
+  --teal: #062e33;
+  --teal-2: #0c4a52;
+  --amber: #ffc247;
+  --amber-hover: #ffd16f;
+  --bs-body-font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px
+}
+
+h1,
+h2,
+h3,
+.brand {
+  font-family: var(--display);
+  letter-spacing: -.02em
+}
+
+h1 {
+  font-weight: 800;
+  line-height: 1.05
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.4rem
+}
+
+a:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px
+}
+
+/* Boutons */
+.btn-amber {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--teal);
+  font-weight: 700
+}
+
+.btn-amber:hover {
+  background: var(--amber-hover);
+  border-color: var(--amber-hover);
+  color: var(--teal)
+}
+
+/* Navigation et pied de page */
+.site-nav {
+  background: var(--teal);
+  border-bottom: 1px solid rgba(255, 255, 255, .08)
+}
+
+.site-footer {
+  background: var(--teal);
+  color: #fff;
+  padding: 4rem 0 2rem
+}
+
+.site-footer a {
+  color: rgba(255, 255, 255, .8);
+  text-decoration: none
+}
+
+.site-footer li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  line-height: 2
+}
+
+.site-footer li .material-symbols-outlined {
+  font-size: 1.2rem;
+  color: var(--amber)
+}
+
+.site-footer a:hover {
+  color: var(--amber)
+}
+
+.footer-head {
+  font-weight: 700;
+  margin-bottom: .6rem
+}
+
+.footer-muted {
+  color: rgba(255, 255, 255, .62)
+}
+
+/* Hero */
+.hero {
+  background: var(--teal);
+  color: #fff;
+  padding: 5rem 0 6rem
+}
+
+.hero-name {
+  font: 500 .95rem var(--mono);
+  color: var(--amber);
+  margin-bottom: 1.2rem
+}
+
+.hero-text {
+  color: rgba(255, 255, 255, .78);
+  max-width: 34rem
+}
+
+/* Console / Mini-jeu Snake */
+.editor {
+  background: #031c20;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  overflow: hidden
+}
+
+.editor-bar {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .7rem 1rem;
+  background: rgba(255, 255, 255, .06)
+}
+
+.editor-bar span:not(.badge-mode):not(.score-label) {
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: #3f5d61
+}
+
+.editor-bar span:first-child {
+  background: var(--amber)
+}
+
+.snake-hud {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font: 500 .8rem var(--mono)
+}
+
+.badge-mode {
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  background: rgba(142, 230, 207, .16);
+  color: #8ee6cf;
+  font-size: .72rem;
+  letter-spacing: .04em
+}
+
+.badge-mode.is-player {
+  background: rgba(255, 194, 71, .2);
+  color: var(--amber)
+}
+
+.score-label {
+  color: #d4e6e8
+}
+
+.score-label strong {
+  color: var(--amber)
+}
+
+.snake-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #031c20
+}
+
+#snake-canvas {
+  display: block;
+  width: 100%;
+  height: auto
+}
+
+.snake-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 28, 32, .84);
+  backdrop-filter: blur(2px);
+  color: #fff;
+  font-family: var(--mono)
+}
+
+.editor-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .6rem 1rem;
+  background: rgba(255, 255, 255, .04);
+  border-top: 1px solid rgba(255, 255, 255, .07)
+}
+
+.editor-foot .hint {
+  font: 400 .78rem var(--mono);
+  color: #86a3a6
+}
+
+.d-pad {
+  display: flex;
+  gap: .3rem
+}
+
+.d-pad button {
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .06);
+  color: #d4e6e8;
+  font-size: .75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s, color .15s
+}
+
+.d-pad button:hover,
+.d-pad button:active {
+  background: var(--amber);
+  color: var(--teal);
+  border-color: var(--amber)
+}
+
+/* Appel à contacter */
+.cta {
+  background: var(--teal);
+  color: #fff;
+  padding: 5.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, .08)
+}
+
+@media (max-width:576px) {
+  .hero {
+    padding: 3rem 0 4rem
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto
+  }
+}
+
+/* Icônes Material Symbols */
+.material-symbols-outlined {
+  font-size: 1.25em;
+  line-height: 1;
+  user-select: none
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem
+}
+
+#theme {
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0
+}
+
+#theme .material-symbols-outlined {
+  font-size: 1.2rem
+}
