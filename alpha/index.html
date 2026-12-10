@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio de Prénom Nom</title>
+  <style>
+    :root { --fond:#f3f7fb; --texte:#14263d; --bleu:#1d63d8; --carte:#ffffff; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:"Segoe UI", Arial, sans-serif; background:var(--fond); color:var(--texte); line-height:1.6; }
+    header { background:var(--texte); color:#fff; padding:64px 20px; }
+    .boite { max-width:760px; margin:auto; }
+    h1 { font-size:clamp(2.2rem, 8vw, 3.8rem); line-height:1.1; margin-bottom:12px; }
+    nav { margin-top:24px; display:flex; flex-wrap:wrap; gap:20px; }
+    nav a { color:#9fc2ff; }
+    section { padding:36px 20px 0; }
+    h2 { color:var(--bleu); margin-bottom:12px; }
+    article { background:var(--carte); border-left:4px solid var(--bleu); padding:16px; margin-bottom:12px; }
+    ul { padding-left:20px; }
+    a { color:var(--bleu); }
+    footer { padding:40px 20px; text-align:center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="boite">
+      <h1>Mamadou Alpha Diallo</h1>
+      <p>Étudiant en Genie Logiciel a ISI</p>
+      <nav>
+        <a href="#apropos">À propos</a>
+        <a href="#formation">Formation</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="boite">
+    <section id="apropos">
+      <h2>À propos</h2>
+      <p>Je m’appelle Mamadou Alpha Diallo. Je me forme en Genie Logiciel à l'ISI et je m’intéresse à la développement web et aux technologies containerisées.</p>
+    </section>
+
+    <section id="formation">
+      <h2>Formation</h2>
+      <article>
+        <h3>Genie Logiciel à l'ISI</h3>
+        <p> Institut Supérieur d'Informatique (ISI), 2022-2024</p>
+      </article>
+    </section>
+
+    <section id="competences">
+      <h2>Compétences</h2>
+      <ul>
+        <li>HTML et CSS</li>
+        <li>Docker</li>
+        <li>[Autre compétence]</li>
+      </ul>
+    </section>
+
+    <section id="projets">
+      <h2>Projets</h2>
+      <article>
+        <h3>Portfolio avec Docker</h3>
+        <p>Une page web en HTML et CSS, servie par Nginx dans un conteneur Docker.</p>
+      </article>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p><a href="mailto:ton.email@exemple.com">hpalpha24@gmail.com</a></p>
+    </section>
+  </main>
+
+  <footer>© 2026 Mamadou Alpha Diallo</footer>
+</body>
+</html>
