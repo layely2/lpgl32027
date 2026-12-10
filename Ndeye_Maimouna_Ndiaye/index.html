@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portfolio | Ndeye Maimouna Ndiaye</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --pink: #FF1493;
+    --hotpink: #FF69B4;
+    --burgundy: #4B1028;
+    --wine: #70243F;
+    --light: #FFF0F5;
+    --white: #FFFFFF;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--light);
+    color: var(--burgundy);
+}
+
+/* NAVIGATION */
+
+nav {
+    background: var(--burgundy);
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--hotpink);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--hotpink);
+}
+
+/* ACCUEIL */
+
+.hero {
+    min-height: 650px;
+    background: linear-gradient(120deg, #4B1028, #811B4A, #FF1493);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: apparition 1.2s ease;
+}
+
+.avatar {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: var(--hotpink);
+    border: 6px solid white;
+    margin: auto auto 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+    font-weight: bold;
+    color: var(--burgundy);
+    box-shadow: 0 0 35px #FF69B4;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    color: #FFB6D9;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 30px;
+    background: var(--hotpink);
+    color: var(--burgundy);
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 85px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    color: var(--burgundy);
+}
+
+.section-title span {
+    color: var(--pink);
+}
+
+.section-title p {
+    margin-top: 12px;
+    color: #80556A;
+}
+
+/* PRESENTATION */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #4B102815;
+}
+
+.about-card h3 {
+    color: var(--pink);
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.about-card p {
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.about-decoration {
+    min-height: 300px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #FF1493, #4B1028);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+    text-align: center;
+    padding: 30px;
+}
+
+/* PARCOURS */
+
+.parcours {
+    background: white;
+}
+
+.parcours-card {
+    max-width: 700px;
+    margin: auto;
+    background: var(--light);
+    border-left: 6px solid var(--pink);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.parcours-card h3 {
+    color: var(--burgundy);
+    margin-bottom: 12px;
+}
+
+.parcours-card p {
+    line-height: 1.8;
+}
+
+/* COMPETENCES */
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.skill-card {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #4B102815;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-bottom: 5px solid var(--pink);
+}
+
+.skill-card .symbol {
+    font-size: 35px;
+    color: var(--pink);
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    margin-bottom: 10px;
+    color: var(--burgundy);
+}
+
+.skill-card p {
+    color: #80556A;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* OBJECTIFS */
+
+.objectifs {
+    background: linear-gradient(120deg, #4B1028, #811B4A);
+    color: white;
+    text-align: center;
+}
+
+.objectifs .section-title h2 {
+    color: white;
+}
+
+.objectifs p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 2;
+    font-size: 17px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    max-width: 650px;
+    margin: auto;
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #4B102815;
+}
+
+.contact-box h3 {
+    color: var(--pink);
+    margin-bottom: 20px;
+}
+
+.contact-box p {
+    line-height: 2;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--burgundy);
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 2;
+}
+
+footer span {
+    color: var(--hotpink);
+}
+
+/* ANIMATION */
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .skills {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+}
+
+@media(max-width: 450px) {
+    .skills {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">N.M.N.</div>
+
+    <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- ACCUEIL -->
+<header class="hero" id="accueil">
+    <div class="hero-content">
+
+        <div class="avatar">N</div>
+
+        <h1>Bienvenue dans mon univers !</h1>
+
+        <h2>Ndeye Maimouna Ndiaye</h2>
+
+        <p>
+            Étudiante en Licence 3 Génie Logiciel (L3GL),
+            passionnée par l'informatique, le développement
+            et les nouvelles technologies.
+        </p>
+
+        <a href="#apropos" class="btn">
+            Découvrir mon profil
+        </a>
+
+    </div>
+</header>
+
+<!-- PRESENTATION -->
+<section id="apropos">
+
+    <div class="section-title">
+        <h2>À <span>propos de moi</span></h2>
+        <p>Découvrez qui je suis et ce qui me passionne.</p>
+    </div>
+
+    <div class="about">
+
+        <div class="about-card">
+            <h3>Qui suis-je ?</h3>
+
+            <p>
+                Je m'appelle Ndeye Maimouna Ndiaye.
+                Je suis étudiante en troisième année de
+                Licence Génie Logiciel (L3GL).
+
+                Passionnée par l'univers informatique,
+                je m'intéresse particulièrement à la
+                programmation, à la conception de sites
+                web et au développement d'applications.
+
+                Curieuse, motivée et déterminée,
+                j'aime apprendre de nouvelles technologies
+                et relever des défis qui me permettent
+                de progresser.
+            </p>
+        </div>
+
+        <div class="about-decoration">
+            Créativité<br>
+            & Innovation
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PARCOURS -->
+<section class="parcours" id="parcours">
+
+    <div class="section-title">
+        <h2>Mon <span>parcours académique</span></h2>
+        <p>Mon évolution dans le domaine informatique.</p>
+    </div>
+
+    <div class="parcours-card">
+
+        <h3>Licence 3 Génie Logiciel</h3>
+
+        <p>
+            Formation universitaire orientée vers
+            l'analyse, la conception, le développement
+            et la maintenance des logiciels.
+
+            Cette formation me permet de renforcer
+            mes connaissances en programmation,
+            bases de données, algorithmique et
+            ingénierie logicielle.
+        </p>
+
+        <br>
+
+        <strong>Classe : L3GL</strong>
+
+    </div>
+
+</section>
+
+<!-- COMPETENCES -->
+<section id="competences">
+
+    <div class="section-title">
+        <h2>Mes <span>compétences</span></h2>
+        <p>Les technologies que j'étudie et que j'utilise.</p>
+    </div>
+
+    <div class="skills">
+
+        <div class="skill-card">
+            <div class="symbol">01</div>
+            <h3>HTML & CSS</h3>
+            <p>Création de pages web et mise en forme de sites internet.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">02</div>
+            <h3>PHP</h3>
+            <p>Développement web dynamique et traitement des données.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">03</div>
+            <h3>Java</h3>
+            <p>Programmation orientée objet et conception logicielle.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">04</div>
+            <h3>Python</h3>
+            <p>Algorithmique et résolution de problèmes informatiques.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">05</div>
+            <h3>MySQL</h3>
+            <p>Conception, gestion et manipulation des bases de données.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">06</div>
+            <h3>Docker</h3>
+            <p>Découverte de la conteneurisation et des environnements logiciels.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OBJECTIFS -->
+<section class="objectifs">
+
+    <div class="section-title">
+        <h2>Mes ambitions et objectifs</h2>
+    </div>
+
+    <p>
+        Mon ambition est de devenir une professionnelle
+        compétente dans le domaine du Génie Logiciel.
+        Je souhaite approfondir mes connaissances,
+        développer ma créativité et participer à la
+        réalisation de solutions informatiques utiles,
+        modernes et innovantes.
+
+        Chaque projet représente pour moi une nouvelle
+        occasion d'apprendre, d'expérimenter et d'évoluer.
+    </p>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <div class="section-title">
+        <h2>Restons en <span>contact</span></h2>
+        <p>Merci de prendre le temps de découvrir mon profil.</p>
+    </div>
+
+    <div class="contact-box">
+
+        <h3>Ndeye Maimouna Ndiaye</h3>
+
+        <p>
+            Étudiante en Licence 3 Génie Logiciel
+        </p>
+
+        <p>
+            Classe : L3GL
+        </p>
+
+        <p>
+            Domaine : Informatique et développement logiciel
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © 2026 - Ndeye Maimouna Ndiaye
+    </p>
+
+    <p>
+        Réalisé avec passion
+        <span>♥</span>
+        | L3GL
+    </p>
+
+</footer>
+
+</body>
+</html>
