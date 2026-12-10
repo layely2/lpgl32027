@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Thème (clair par défaut) avec transition circulaire */
+  /* Thème clair par défaut, bascule avec cercle qui s'étend */
   const btn = $('#themeBtn');
   const setTheme = t => {
     root.setAttribute('data-theme', t);
@@ -24,64 +24,108 @@
     });
   });
 
-  /* Commandes Docker tapées automatiquement */
-  const cmds = [
-    'docker run hello-world',
-    'docker build -t mon-app .',
-    'docker compose up -d',
-    'docker ps',
-    'docker pull nginx:alpine'
-  ];
+  /* Machine à écrire */
+  const words = ['étudiant en Génie Logiciel', 'futur développeur', 'curieux et rigoureux', 'en route vers le code propre'];
   const typed = $('#typed');
-  let i = 0, c = 0, del = false;
+  let w = 0, c = 0, del = false;
   const type = () => {
-    const s = cmds[i];
+    const s = words[w];
     typed.textContent = s.slice(0, c);
-    if (!del && c === s.length) { del = true; return setTimeout(type, 1700); }
-    if (del && c === 0) { del = false; i = (i + 1) % cmds.length; return setTimeout(type, 350); }
+    if (!del && c === s.length) { del = true; return setTimeout(type, 1600); }
+    if (del && c === 0) { del = false; w = (w + 1) % words.length; return setTimeout(type, 350); }
     c += del ? -1 : 1;
-    setTimeout(type, del ? 28 : 65);
+    setTimeout(type, del ? 30 : 70);
   };
-  reduce ? typed.textContent = cmds[0] : type();
+  reduce ? typed.textContent = words[0] : type();
 
-  /* Conteneurs interactifs liés à la baleine */
-  const log = $('#log');
-  const sync = row => {
-    const on = row.classList.contains('on');
-    row.setAttribute('aria-pressed', on);
-    $$('.whale .c.' + row.dataset.n).forEach((r, k) => {
-      r.classList.toggle('run', on);
-      r.classList.remove('pulse');
-      setTimeout(() => r.classList.add('pulse'), k * 70);
-    });
+  /* Carte d'étudiant : clic ou Entrée pour retourner */
+  const card = $('#idcard');
+  const flip = () => {
+    card.classList.toggle('flipped');
+    card.setAttribute('aria-pressed', card.classList.contains('flipped'));
   };
-  $$('.ct').forEach(row => {
-    sync(row);
-    row.addEventListener('click', () => {
-      row.classList.toggle('on');
-      sync(row);
-      const on = row.classList.contains('on');
-      log.innerHTML = on
-        ? `$ docker start <b>${row.dataset.n}</b><br>Conteneur « ${row.dataset.n} » lancé depuis l'image ${row.dataset.img}.`
-        : `$ docker stop <b>${row.dataset.n}</b><br>Conteneur « ${row.dataset.n} » arrêté.`;
-    });
+  card.addEventListener('click', flip);
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
   });
 
-  /* Lueur qui suit la souris + inclinaison douce de la scène */
-  const glow = $('#glow'), tilt = $('#tilt');
-  addEventListener('pointermove', e => {
-    glow.style.setProperty('--mx', e.clientX + 'px');
-    glow.style.setProperty('--my', e.clientY + 'px');
-  }, { passive: true });
-  if (!reduce && matchMedia('(hover:hover)').matches) {
-    tilt.addEventListener('pointermove', e => {
-      const b = tilt.getBoundingClientRect();
-      const px = (e.clientX - b.left) / b.width - .5;
-      const py = (e.clientY - b.top) / b.height - .5;
-      tilt.style.transform = `perspective(900px) rotateY(${px * 7}deg) rotateX(${-py * 7}deg)`;
+  /* Progression du défilement dans le rail */
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    root.style.setProperty('--p', max > 0 ? Math.min(scrollY / max, 1) : 0);
+  };
+  const fill = $('#fill');
+  const upd = () => { onScroll(); fill.parentElement.style.setProperty('--p', root.style.getPropertyValue('--p')); };
+  addEventListener('scroll', upd, { passive: true });
+  upd();
+
+  /* Apparition + jauges (plafonnées à 37 %) */
+  const animatePct = skill => {
+    const el = $('em', skill), end = Math.min(+skill.dataset.v, 37);
+    skill.style.setProperty('--v', end);
+    const t0 = performance.now();
+    const step = t => {
+      const p = Math.min((t - t0) / 1300, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + '%';
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      if (en.target.classList.contains('skill')) animatePct(en.target);
+      io.unobserve(en.target);
     });
-    tilt.addEventListener('pointerleave', () => tilt.style.transform = '');
-  }
+  }, { threshold: .2 });
+  $$('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 80 + 'ms';
+    io.observe(el);
+  });
+
+  /* Section active dans le rail */
+  const links = $$('#menu a');
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  $$('section[id]').forEach(s => spy.observe(s));
+
+  /* Filtres de projets */
+  $$('.chip').forEach(chip => chip.addEventListener('click', () => {
+    $$('.chip').forEach(x => x.classList.remove('on'));
+    chip.classList.add('on');
+    const f = chip.dataset.f;
+    $$('.proj').forEach(p => {
+      const show = f === 'all' || p.dataset.c === f;
+      p.classList.toggle('hide', !show);
+      p.classList.remove('pop');
+      if (show) { void p.offsetWidth; p.classList.add('pop'); }
+    });
+  }));
+
+  /* Formulaire */
+  const toast = $('#toast');
+  const notify = msg => {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  };
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    [$('#fn'), $('#fm')].forEach(f => {
+      const bad = !f.value.trim();
+      f.classList.toggle('bad', bad);
+      if (bad) ok = false;
+    });
+    if (!ok) return notify('Remplis les deux champs');
+    e.target.reset();
+    notify('Message envoyé, merci !');
+  });
 
   $('#year').textContent = new Date().getFullYear();
+  $('#top').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 })();

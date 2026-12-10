@@ -3,70 +3,171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baba Sarr — Présentation Docker</title>
-<meta name="description" content="Présentation de Baba Sarr, Licence 3 Génie Logiciel, sur le thème de Docker.">
+<title>Baba Sarr — Dossier étudiant, Génie Logiciel</title>
+<meta name="description" content="Portfolio de Baba Sarr, Licence 3 Informatique, spécialisation Génie Logiciel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>
-  // Thème clair par défaut ; on ne garde que le choix explicite de la personne
   try{var t=localStorage.getItem('theme');if(t==='sombre'||t==='clair'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}
 </script>
 </head>
 <body>
-<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
-<header class="top">
-  <span class="logo" aria-hidden="true">BS</span>
+<aside class="rail">
+  <a href="#accueil" class="mark" aria-label="Accueil">BS</a>
+  <nav id="menu" aria-label="Sections">
+    <a href="#accueil" class="active"><b>01</b><span>Accueil</span></a>
+    <a href="#apropos"><b>02</b><span>À propos</span></a>
+    <a href="#parcours"><b>03</b><span>Parcours</span></a>
+    <a href="#competences"><b>04</b><span>Niveau</span></a>
+    <a href="#projets"><b>05</b><span>Projets</span></a>
+    <a href="#contact"><b>06</b><span>Contact</span></a>
+  </nav>
   <button class="theme-btn" id="themeBtn" aria-label="Changer de thème" title="Changer de thème">
-    <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
   </button>
-</header>
+  <div class="track" aria-hidden="true"><i id="fill"></i></div>
+</aside>
 
-<main class="hero">
-  <section class="intro">
-    <p class="kicker">Présentation sur Docker</p>
-    <h1 class="name"><span>Baba</span> <span>Sarr</span></h1>
-    <p class="cmd"><span class="prompt">$</span> <span id="typed"></span><i class="caret"></i></p>
-    <p class="lead">Docker permet d'empaqueter une application avec tout ce dont elle a besoin, pour qu'elle fonctionne de la même façon sur chaque machine.</p>
-    <ul class="chips">
-      <li>Licence 3</li>
-      <li>Informatique</li>
-      <li>Génie Logiciel</li>
-      <li>Encadrant : M. LY</li>
-    </ul>
-  </section>
+<div class="page">
+  <!-- 01 ACCUEIL -->
+  <section class="hero" id="accueil">
+    <div class="hero-l">
+      <p class="label">Dossier n° L3-GL · Année en cours</p>
+      <h1 class="name"><span class="w1">Baba</span><span class="w2">Sarr</span></h1>
+      <p class="typing">&gt; <strong id="typed"></strong><i class="caret"></i></p>
+      <p class="lead">Étudiant en Licence 3 Informatique, je me forme à concevoir des logiciels solides, du besoin jusqu'au code.</p>
+      <div class="cta">
+        <a class="btn" href="#projets">Voir mes projets</a>
+        <a class="btn alt" href="#contact">Me contacter</a>
+      </div>
+    </div>
 
-  <section class="stage" id="tilt" aria-label="Démonstration Docker interactive">
-    <svg class="whale" viewBox="0 0 320 190" role="img" aria-label="Baleine Docker portant des conteneurs">
-      <g class="boxes">
-        <rect class="c web" x="92"  y="38" width="30" height="24" rx="3"/>
-        <rect class="c web" x="126" y="38" width="30" height="24" rx="3"/>
-        <rect class="c web" x="160" y="38" width="30" height="24" rx="3"/>
-        <rect class="c api" x="126" y="10" width="30" height="24" rx="3"/>
-        <rect class="c api" x="160" y="10" width="30" height="24" rx="3"/>
-        <rect class="c db"  x="58"  y="38" width="30" height="24" rx="3"/>
-        <rect class="c db"  x="194" y="38" width="30" height="24" rx="3"/>
-      </g>
-      <path class="body" d="M14 78h262c10-1 18-6 24-16 2 12-2 28-16 40-14 12-30 18-52 22-30 8-64 12-102 10C70 130 34 112 14 78z"/>
-      <circle class="eye" cx="266" cy="82" r="3.6"/>
-      <path class="wave" d="M0 168q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0"/>
-    </svg>
-
-    <div class="term" role="group" aria-label="Conteneurs">
-      <div class="term-bar"><i></i><i></i><i></i><span>docker ps</span></div>
-      <div class="row head"><span>NOM</span><span>IMAGE</span><span>ÉTAT</span></div>
-      <button class="row ct on" data-n="web" data-img="nginx:alpine" aria-pressed="true"><span>web</span><span>nginx:alpine</span><span class="st"></span></button>
-      <button class="row ct on" data-n="api" data-img="node:20" aria-pressed="true"><span>api</span><span>node:20</span><span class="st"></span></button>
-      <button class="row ct" data-n="db" data-img="postgres:16" aria-pressed="false"><span>db</span><span>postgres:16</span><span class="st"></span></button>
-      <p class="log" id="log" aria-live="polite">Clique sur un conteneur pour le démarrer ou l'arrêter.</p>
+    <div class="hero-r">
+      <div class="idcard" id="idcard" tabindex="0" role="button" aria-pressed="false" aria-label="Carte d'étudiant, cliquer pour retourner">
+        <div class="inner">
+          <div class="face front">
+            <span class="slot"></span>
+            <span class="stamp">L3<br>GL</span>
+            <p class="label">Carte d'étudiant</p>
+            <h2>Baba Sarr</h2>
+            <dl>
+              <div><dt>Niveau</dt><dd>Licence 3</dd></div>
+              <div><dt>Domaine</dt><dd>Informatique</dd></div>
+              <div><dt>Filière</dt><dd>Génie Logiciel</dd></div>
+              <div><dt>Spécialisation</dt><dd>Génie Logiciel</dd></div>
+              <div><dt>Professeur</dt><dd>M. LY</dd></div>
+            </dl>
+            <p class="flip-hint">↻ clique pour retourner</p>
+          </div>
+          <div class="face back">
+            <span class="slot"></span>
+            <p class="label">Encadrement</p>
+            <p class="big">Suivi par<br><b>M. LY</b></p>
+            <p class="small">Ses cours m'aident à structurer mon travail : analyser, concevoir, coder, tester.</p>
+            <p class="flip-hint">↻ revenir à la face avant</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
-</main>
 
-<footer class="foot">© <span id="year"></span> Baba Sarr — Licence 3 Génie Logiciel</footer>
+  <div class="marquee" aria-hidden="true">
+    <div class="m-track">
+      <span>Génie Logiciel ★ Licence 3 ★ Informatique ★ M. LY ★ Baba Sarr ★ </span>
+      <span>Génie Logiciel ★ Licence 3 ★ Informatique ★ M. LY ★ Baba Sarr ★ </span>
+    </div>
+  </div>
+
+  <!-- 02 A PROPOS -->
+  <section class="section" id="apropos">
+    <div class="wrap">
+      <p class="sec-no">02 — À propos</p>
+      <div class="about">
+        <h2 class="reveal">Comprendre le problème avant d'écrire la première ligne.</h2>
+        <div class="reveal">
+          <p>Je suis Baba Sarr, étudiant en troisième année de licence d'informatique, avec une spécialisation en Génie Logiciel.</p>
+          <p>Ce qui m'intéresse : modéliser un besoin, puis écrire un programme propre, testé et facile à faire évoluer.</p>
+          <p>Je suis suivi par M. LY, mon professeur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PARCOURS -->
+  <section class="section tint" id="parcours">
+    <div class="wrap">
+      <p class="sec-no">03 — Parcours</p>
+      <div class="steps">
+        <article class="step reveal"><b>A</b><h3>Licence 3 — Génie Logiciel</h3><p>Conception, architecture logicielle, développement d'applications et gestion de projet.</p></article>
+        <article class="step reveal"><b>B</b><h3>Domaine : Informatique</h3><p>Algorithmique, programmation, bases de données, réseaux et systèmes.</p></article>
+        <article class="step reveal"><b>C</b><h3>Objectif</h3><p>Devenir développeur logiciel et construire des applications utiles.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 NIVEAU / COMPETENCES -->
+  <section class="section" id="competences">
+    <div class="wrap">
+      <p class="sec-no">04 — Niveau actuel</p>
+      <h2 class="reveal">Langages &amp; outils</h2>
+      <p class="sub reveal">Je suis encore en apprentissage : chaque jauge montre où j'en suis, et tout le vide à droite, c'est ma marge de progression.</p>
+      <div class="skills">
+        <div class="skill reveal" data-v="37"><div class="s-top"><span>HTML &amp; CSS</span><em>0%</em></div><div class="gauge"><i></i></div></div>
+        <div class="skill reveal" data-v="33"><div class="s-top"><span>JavaScript</span><em>0%</em></div><div class="gauge"><i></i></div></div>
+        <div class="skill reveal" data-v="30"><div class="s-top"><span>Java</span><em>0%</em></div><div class="gauge"><i></i></div></div>
+        <div class="skill reveal" data-v="28"><div class="s-top"><span>Python</span><em>0%</em></div><div class="gauge"><i></i></div></div>
+        <div class="skill reveal" data-v="35"><div class="s-top"><span>SQL</span><em>0%</em></div><div class="gauge"><i></i></div></div>
+        <div class="skill reveal" data-v="36"><div class="s-top"><span>UML</span><em>0%</em></div><div class="gauge"><i></i></div></div>
+      </div>
+      <div class="scale" aria-hidden="true"><span>0%</span><span>maîtrise totale 100%</span></div>
+    </div>
+  </section>
+
+  <!-- 05 PROJETS -->
+  <section class="section tint" id="projets">
+    <div class="wrap">
+      <p class="sec-no">05 — Projets</p>
+      <div class="filters reveal" role="group" aria-label="Filtrer les projets">
+        <button class="chip on" data-f="all">Tous</button>
+        <button class="chip" data-f="web">Web</button>
+        <button class="chip" data-f="logiciel">Logiciel</button>
+        <button class="chip" data-f="data">Données</button>
+      </div>
+      <div class="grid">
+        <article class="proj" data-c="web"><span class="tag">Web</span><h3>Site portfolio</h3><p>Une page personnelle responsive avec thèmes clair et sombre.</p></article>
+        <article class="proj" data-c="logiciel"><span class="tag">Logiciel</span><h3>Gestion de bibliothèque</h3><p>Application de prêt et de suivi de livres, modélisée en UML.</p></article>
+        <article class="proj" data-c="data"><span class="tag">Données</span><h3>Base de données scolaire</h3><p>Schéma relationnel et requêtes SQL pour gérer élèves et notes.</p></article>
+        <article class="proj" data-c="web"><span class="tag">Web</span><h3>Liste de tâches</h3><p>Application JavaScript pour organiser son travail au quotidien.</p></article>
+      </div>
+      <p class="note">Projets d'exemple : à remplacer par les tiens dans index.html.</p>
+    </div>
+  </section>
+
+  <!-- 06 CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap narrow">
+      <p class="sec-no">06 — Contact</p>
+      <h2 class="reveal">Une idée ? Écris-moi.</h2>
+      <form id="form" class="form reveal" novalidate>
+        <label>Nom<input type="text" id="fn" placeholder="Ton nom"></label>
+        <label>Message<textarea id="fm" rows="4" placeholder="Ton message"></textarea></label>
+        <button class="btn" type="submit">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>© <span id="year"></span> Baba Sarr — Licence 3 Génie Logiciel</span>
+    <button id="top" class="link">↑ Retour en haut</button>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="script.js"></script>
 </body>
 </html>
