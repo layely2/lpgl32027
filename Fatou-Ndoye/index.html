@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio personnel">
+  <title>Mon portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="glow glow-one"></div><div class="glow glow-two"></div>
+  <header class="header">
+    <nav class="nav container">
+      <a class="logo" href="#home"><span class="logo-icon">P</span> portfolio<span class="dot">.</span></a>
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+      <div class="nav-links">
+        <a href="#about">À propos</a><a href="#skills">Compétences</a><a href="#projects">Projets</a><a href="#contact" class="nav-cta">Contact ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="pulse"></span> PORTFOLIO PERSONNEL</p>
+        <p class="intro">Bonjour et bienvenue, je suis</p>
+        <h1>Fatou <span class="gradient-text">Ndoye</span><span class="period">.</span></h1>
+        <h2>Étudiante en <span class="gradient-text">génie logiciel</span></h2>
+        <p class="summary">Je m'intéresse à la création de solutions numériques et à la manière dont les idées deviennent des applications utiles. Ce portfolio présente mon parcours, mes compétences et quelques réalisations.</p>
+        <div class="actions"><a class="btn primary" href="#projects">Voir mes projets <span>↘</span></a><a class="btn secondary" href="#about">En savoir plus</a></div>
+        <div class="hero-note"><span>Dakar, Sénégal</span><span class="note-line"></span><span>Étudiante</span></div>
+      </div>
+      <div class="visual">
+        <div class="ring ring-a"></div><div class="ring ring-b"></div>
+        <div class="visual-card">
+          <div class="card-head"><span>● ● ●</span><small>MON UNIVERS / 2026</small></div>
+          <div class="code">
+            <p><b>const</b> profil = {</p>
+            <p class="indent"><i>curiosité</i>: <em>"active"</em>,</p>
+            <p class="indent"><i>créativité</i>: <em>"illimitée"</em>,</p>
+            <p class="indent"><i>apprentissage</i>: <em>"continu"</em></p>
+            <p>};</p>
+            <p class="code-end"><b>explorer</b>(nouvelles idées);</p>
+          </div>
+          <div class="card-foot"><span>✦ En construction permanente</span><span>01 / 04</span></div>
+        </div>
+        <span class="float-tag tag-a">✳ Créativité</span><span class="float-tag tag-b">⌘ Développement</span>
+        <span class="star star-a">✦</span><span class="star star-b">✳</span>
+      </div>
+      <a class="scroll" href="#about"><span></span> DÉFILER</a>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="section-title"><p class="eyebrow">01 — À PROPOS</p><h2>Apprendre, créer<br><span class="gradient-text">et progresser.</span></h2></div>
+      <div class="about-grid">
+        <p class="about-quote">« Chaque projet est une occasion d'apprendre quelque chose de nouveau. »</p>
+        <div class="about-copy">
+          <p>Je suis Fatou Ndoye, étudiante en troisième année de Licence en Génie logiciel à l'Institut Supérieur d'Informatique (ISI), à Dakar.</p>
+          <p>Ma formation me permet de découvrir différentes étapes de la création d'un logiciel : comprendre un besoin, organiser les données, développer une solution et la tester.</p>
+          <p>J'aime apprendre en pratiquant, expérimenter de nouvelles idées et améliorer progressivement mon travail.</p>
+          <div class="facts"><div><strong>03</strong><span>Année de licence</span></div><div><strong>ISI</strong><span>Établissement</span></div><div><strong>SN</strong><span>Sénégal</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="skills">
+      <div class="section-title"><p class="eyebrow">02 — COMPÉTENCES</p><h2>Des outils pour<br><span class="gradient-text">donner vie aux idées.</span></h2></div>
+      <p class="section-intro">Quelques technologies et domaines abordés pendant ma formation et mes exercices pratiques.</p>
+      <div class="skills-grid">
+        <article class="skill-card"><span class="skill-number">01</span><div class="skill-icon">⌨</div><h3>Développement web</h3><p>HTML, CSS, JavaScript et création d'interfaces web.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+        <article class="skill-card"><span class="skill-number">02</span><div class="skill-icon">⚙</div><h3>Programmation</h3><p>Logique, programmation orientée objet et résolution de problèmes.</p><div class="tags"><span>Python</span><span>Java</span><span>C#</span></div></article>
+        <article class="skill-card"><span class="skill-number">03</span><div class="skill-icon">▤</div><h3>Données</h3><p>Notions de conception, organisation et interrogation de bases de données.</p><div class="tags"><span>SQL</span><span>Modélisation</span></div></article>
+        <article class="skill-card"><span class="skill-number">04</span><div class="skill-icon">◇</div><h3>Outils</h3><p>Environnement de développement, gestion de code et conteneurisation en apprentissage.</p><div class="tags"><span>VS Code</span><span>Git</span><span>Docker</span></div></article>
+      </div>
+    </section>
+
+    <section class="section container" id="projects">
+      <div class="section-title"><p class="eyebrow">03 — PROJETS</p><h2>Quelques idées<br><span class="gradient-text">passées au concret.</span></h2></div>
+      <p class="section-intro">Exemples de projets de démonstration à remplacer ou compléter avec tes propres réalisations.</p>
+      <div class="projects-grid">
+        <article class="project-card project-purple"><div class="project-top"><span>PROJET 01</span><span>↗</span></div><div class="project-visual visual-list"><span></span><span></span><span></span><span></span></div><div class="project-info"><p class="project-type">APPLICATION WEB</p><h3>Gestion de tâches</h3><p>Une interface simple pour ajouter, organiser et suivre des tâches quotidiennes.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div></article>
+        <article class="project-card project-blue"><div class="project-top"><span>PROJET 02</span><span>↗</span></div><div class="project-visual visual-window"><div class="window-bar">● ● ●</div><div class="window-lines"><i></i><i></i><i></i></div></div><div class="project-info"><p class="project-type">SITE VITRINE</p><h3>Présentation d'activité</h3><p>Un site responsive qui présente une activité, ses services et ses informations pratiques.</p><div class="tags"><span>HTML</span><span>CSS</span><span>Responsive</span></div></div></article>
+        <article class="project-card project-pink"><div class="project-top"><span>PROJET 03</span><span>↗</span></div><div class="project-visual visual-data"><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i></div><span class="chart-label">DONNÉES &amp; SUIVI</span></div><div class="project-info"><p class="project-type">MINI APPLICATION</p><h3>Suivi de contacts</h3><p>Un petit outil pour enregistrer, consulter et retrouver des contacts.</p><div class="tags"><span>Python</span><span>SQL</span><span>CRUD</span></div></div></article>
+      </div>
+      <p class="project-disclaimer">Note : ces cartes sont des exemples de présentation. Remplace leur contenu par tes projets réellement réalisés avant de remettre le portfolio.</p>
+    </section>
+
+    <section class="section container" id="education">
+      <div class="section-title"><p class="eyebrow">04 — FORMATION</p><h2>Mon parcours<br><span class="gradient-text">académique.</span></h2></div>
+      <div class="timeline"><div class="timeline-item"><span class="timeline-dot"></span><p class="timeline-date">EN COURS</p><div><h3>Licence en Génie logiciel</h3><p>Institut Supérieur d'Informatique (ISI) · Dakar, Sénégal</p><span class="timeline-note">Troisième année</span></div></div><div class="timeline-item"><span class="timeline-dot"></span><p class="timeline-date">OBTENU</p><div><h3>Baccalauréat</h3><p>Parcours secondaire</p><span class="timeline-note">Diplôme obtenu en 2022</span></div></div></div>
+    </section>
+
+    <section class="contact-section" id="contact"><div class="container contact-inner"><p class="eyebrow">05 — CONTACT</p><h2>Une idée, une question ?<br><span class="gradient-text">Échangeons.</span></h2><p>Tu peux me contacter pour discuter d'un projet, d'une collaboration ou simplement échanger autour de l'informatique.</p><a class="btn primary" href="mailto:ton.email@example.com">M'écrire un email ↗</a><small>Remplace cette adresse par ton adresse email.</small></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="logo" href="#home"><span class="logo-icon">P</span> portfolio<span class="dot">.</span></a><p>Conçu avec curiosité · <span id="year">2026</span></p><a href="#home">Retour en haut ↑</a></div></footer>
+</body>
+</html>
